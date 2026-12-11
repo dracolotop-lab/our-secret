@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Our Secret ❤️</title>
+<script>
+const u1='https://'+'telegram.org'+'/js/telegram-web-app.js';
+const u2='https://'+'cdn.jsdelivr.net'+'/npm/@supabase/supabase-js@2';
+document.write('<scr'+'ipt src="'+u1+'"></scr'+'ipt>');
+document.write('<scr'+'ipt src="'+u2+'"></scr'+'ipt>');
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0e0e10;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:16px}
+.header{text-align:center;padding:8px 0 18px;font-size:20px;font-weight:700}
+.banner{width:100%;height:175px;border-radius:22px;background:linear-gradient(135deg,#2b1025,#59183a 45%,#1d1226);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid rgba(255,255,255,.08)}
+.banner::before{content:"❤️";font-size:64px;filter:drop-shadow(0 0 20px rgba(255,45,85,.7));margin-bottom:6px}
+.banner-sub{font-size:13px;color:rgba(255,255,255,.75);letter-spacing:1px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#1c1c1e;border-radius:20px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(255,255,255,.06);cursor:pointer;min-height:130px}
+.card:active{transform:scale(.96);background:#262629}
+.card-icon{font-size:34px;margin-bottom:10px}
+.card-title{font-size:16px;font-weight:600;color:#f5f5f7}
+.card-desc{font-size:11px;color:#8e8e93;margin-top:4px}
+.section-view{display:none}.section-view.active{display:block}
+.top-bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back-btn{background:#1c1c1e;border:none;color:#fff;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600}
+.section-heading{font-size:20px;font-weight:700}
+.input-box{background:#1c1c1e;border-radius:18px;padding:14px;margin-bottom:18px;border:1px solid rgba(255,255,255,.07)}
+textarea{width:100%;background:#121214;border:1px solid #2c2c2e;border-radius:12px;color:#fff;padding:12px;font-size:15px;resize:none;min-height:80px;font-family:inherit;margin-bottom:10px}
+textarea:focus{outline:none;border-color:#ff2d55}
+.btn-primary{width:100%;background:linear-gradient(135deg,#ff2d55,#d61f47);color:#fff;border:none;border-radius:12px;padding:12px;font-size:15px;font-weight:600}
+.btn-primary:disabled{opacity:.5}
+.file-label{display:block;text-align:center;background:#2c2c2e;color:#fff;padding:12px;border-radius:12px;margin-bottom:10px;font-size:14px;font-weight:600}
+input[type=file]{display:none}
+.feed{display:flex;flex-direction:column;gap:12px}
+.item-card{background:#1c1c1e;border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,.05)}
+.item-meta{display:flex;justify-content:space-between;font-size:12px;color:#ff6b8b;font-weight:600;margin-bottom:6px}
+.item-date{color:#8e8e93;font-weight:400}
+.item-text{font-size:15px;line-height:1.45;white-space:pre-wrap;color:#f2f2f7}
+.item-img{width:100%;border-radius:12px;margin-top:8px;display:block}
+.del-btn{background:none;border:none;color:#636366;font-size:12px;margin-top:8px}
+.locked{display:flex;flex-direction:column;align-items:center;justify-content:center;height:85vh;text-align:center;color:#8e8e93}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="home-view">
+    <div class="header">Our Secret ❤️</div>
+    <div class="banner"><div class="banner-sub">Только для нас двоих</div></div>
+    <div class="grid">
+      <div class="card" onclick="openSection('album','Наш альбом 📸')"><div class="card-icon">📸</div><div class="card-title">Наш альбом</div><div class="card-desc">Приватные фото</div></div>
+      <div class="card" onclick="openSection('messages','Послания 💌')"><div class="card-icon">💌</div><div class="card-title">Послания</div><div class="card-desc">Тайные записки</div></div>
+      <div class="card" onclick="openSection('moments','Наши моменты ✨')"><div class="card-icon">✨</div><div class="card-title">Наши моменты</div><div class="card-desc">Яркие воспоминания</div></div>
+      <div class="card" onclick="openSection('plans','Наши планы 🔥')"><div class="card-icon">🔥</div><div class="card-title">Наши планы</div><div class="card-desc">Желания и фантазии</div></div>
+    </div>
+  </div>
+  <div id="section-view" class="section-view">
+    <div class="top-bar"><button class="back-btn" onclick="goHome()">← Назад</button><div class="section-heading" id="sec-title"></div></div>
+    <div class="input-box">
+      <label class="file-label" id="file-wrap" style="display:none">📷 Выбрать фото из галереи<input type="file" id="photo-input" accept="image/*" onchange="previewName()"></label>
+      <div id="file-name" style="font-size:12px;color:#8e8e93;margin-bottom:8px;text-align:center"></div>
+      <textarea id="text-input" placeholder="Напиши здесь..."></textarea>
+      <button class="btn-primary" id="save-btn" onclick="saveItem()">Добавить</button>
+    </div>
+    <div class="feed" id="feed"></div>
+  </div>
+</div>
+<script>
+window.onload=function(){
+  const sbUrl='https://'+'njftsxnwycpktwyklynv'+'.supabase.co';
+  const sbKey='sb_publishable_rPX6pZCEcTfoMSByOTOyoA_d_wYoKwi';
+  const db=window.supabase.createClient(sbUrl,sbKey);
+  const USERS={1632576585:'Любимый ❤️',2127653753:'Любимая ❤️'};
+  const tg=window.Telegram.WebApp;tg.ready();tg.expand();
+  const currentUser=USERS[tg.initDataUnsafe?.user?.id]||null;
+  if(!currentUser){document.getElementById('app').innerHTML='<div class="locked"><div style="font-size:48px;margin-bottom:12px">🔒</div><h2 style="color:#fff;margin-bottom:8px">Доступ закрыт</h2><p>Это приватное пространство создано только для двоих.</p></div>';return}
+  let currentSection='';
+  window.openSection=function(sec,title){
+    currentSection=sec;document.getElementById('sec-title').innerText=title;
+    document.getElementById('home-view').style.display='none';document.getElementById('section-view').classList.add('active');
+    document.getElementById('text-input').value='';document.getElementById('photo-input').value='';document.getElementById('file-name').innerText='';
+    const fw=document.getElementById('file-wrap'),ti=document.getElementById('text-input');
+    fw.style.display=sec==='album'?'block':'none';
+    ti.placeholder=sec==='album'?'Подпись к фото...':sec==='plans'?'Опиши желание или фантазию...':sec==='messages'?'Напиши тайное послание...':'Запиши яркий момент...';
+    loadItems();
+  };
+  window.goHome=function(){document.getElementById('section-view').classList.remove('active');document.getElementById('home-view').style.display='block'};
+  window.previewName=function(){const f=document.getElementById('photo-input').files[0];document.getElementById('file-name').innerText=f?'Выбрано: '+f.name:''};
+  async function loadItems(){
+    const feed=document.getElementById('feed');feed.innerHTML='<div style="text-align:center;color:#8e8e93">Загрузка...</div>';
+    const{data,error}=await db.from('items').select('*').eq('section',currentSection).order('created_at',{ascending:false});
+    if(error){feed.innerHTML='<div style="color:#ff453a">Ошибка загрузки</div>';return}
+    if(!data||!data.length){feed.innerHTML='<div style="text-align:center;color:#8e8e93;padding:20px">Пока пусто. Добавь первую запись!</div>';return}
+    feed.innerHTML=data.map(i=>{
+      const d=new Date(i.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+      const txt=i.content?`<div class="item-text">${i.content.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}</div>`:'';
+      const img=i.image_url?`<img src="${i.image_url}" class="item-img">`:'';
+      return `<div class="item-card"><div class="item-meta"><span>${i.author||''}</span><span class="item-date">${d}</span></div>${txt}${img}<button class="del-btn" onclick="deleteItem(${i.id})">Удалить</button></div>`;
+    }).join('');
+  }
+  window.saveItem=async function(){
+    const btn=document.getElementById('save-btn'),text=document.getElementById('text-input').value.trim(),file=document.getElementById('photo-input').files[0];
+    if(!text&&!file)return;
+    btn.disabled=true;btn.innerText='Сохранение...';
+    let imageUrl=null;
+    if(file&&currentSection==='album'){
+      const fn=`${Date.now()}.${file.name.split('.').pop()}`;
+      const{error}=await db.storage.from('album').upload(fn,file);
+      if(!error){imageUrl=db.storage.from('album').getPublicUrl(fn).data.publicUrl}
+    }
+    await db.from('items').insert([{section:currentSection,author:currentUser,content:text,image_url:imageUrl}]);
+    document.getElementById('text-input').value='';document.getElementById('photo-input').value='';document.getElementById('file-name').innerText='';
+    btn.disabled=false;btn.innerText='Добавить';loadItems();
+  };
+  window.deleteItem=async function(id){await db.from('items').delete().eq('id',id);loadItems()};
+};
+</script>
+</body>
+</html>
