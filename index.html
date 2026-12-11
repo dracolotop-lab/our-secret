@@ -25,8 +25,16 @@ body{background:#050507 center/cover fixed;color:#fff;font-family:-apple-system,
 .pink{background:linear-gradient(145deg,rgba(255,65,145,.85),rgba(190,25,95,.9));border:1px solid rgba(255,160,205,.5)}
 .red{background:linear-gradient(145deg,rgba(235,30,65,.88),rgba(155,12,38,.92));border:1px solid rgba(255,120,140,.5)}
 .icon{font-size:32px;margin-bottom:8px}.title{font-size:16px;font-weight:700}.desc{font-size:11px;opacity:.85;margin-top:4px}
-.sec{display:none}.sec.active{display:block}.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec{display:none}.sec.active{display:block}.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .back{background:linear-gradient(135deg,#ff2d6f,#c9184a);border:none;color:#fff;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600}
+.tod-toggle{width:100%;background:linear-gradient(135deg,#c9184a,#ff4d94);border:1px solid rgba(255,180,210,.5);color:#fff;padding:12px;border-radius:16px;font-size:15px;font-weight:700;margin-bottom:14px;cursor:pointer}
+.tod-box{display:none;background:rgba(34,12,26,.95);border:1px solid #ff4d94;border-radius:18px;padding:14px;margin-bottom:16px;text-align:center}
+.tod-box.open{display:block}
+.modes{display:flex;gap:8px;margin-bottom:12px}
+.mbtn{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,105,180,.4);background:rgba(255,255,255,.06);color:#fff;font-weight:600;font-size:13px}
+.mbtn.act{background:#ff2d6f;border-color:#ff85b3}
+.tod-card{min-height:85px;display:flex;align-items:center;justify-content:center;background:rgba(12,5,10,.8);border-radius:14px;padding:14px;font-size:15px;line-height:1.4;margin-bottom:12px;border:1px dashed rgba(255,105,180,.4)}
+.tod-acts{display:flex;gap:8px}
 .box{background:rgba(24,12,20,.9);backdrop-filter:blur(10px);border-radius:18px;padding:14px;margin-bottom:18px;border:1px solid rgba(255,80,140,.3)}
 textarea{width:100%;background:rgba(10,5,10,.85);border:1px solid rgba(255,80,140,.35);border-radius:12px;color:#fff;padding:12px;font-size:15px;resize:none;min-height:80px;font-family:inherit;margin-bottom:10px}
 .btn{width:100%;background:linear-gradient(135deg,#ff3b8d,#e01e4a);color:#fff;border:none;border-radius:12px;padding:12px;font-size:15px;font-weight:700}
@@ -37,8 +45,7 @@ input[type=file]{display:none}.feed{display:flex;flex-direction:column;gap:12px}
 .img{width:100%;border-radius:12px;margin-top:8px;display:block}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .reacts{display:flex;gap:8px}
-.rbtn{background:rgba(255,45,85,.2);border:1px solid rgba(255,105,180,.35);color:#fff;padding:5px 11px;border-radius:12px;font-size:14px;cursor:pointer}
-.rbtn:active{transform:scale(.92)}
+.rbtn{background:rgba(255,45,85,.2);border:1px solid rgba(255,105,180,.35);color:#fff;padding:5px 11px;border-radius:12px;font-size:14px}
 .del{background:none;border:none;color:#9e8290;font-size:12px}
 .lock{display:flex;flex-direction:column;align-items:center;justify-content:center;height:85vh;text-align:center;color:#8e8e93}
 </style>
@@ -58,6 +65,13 @@ input[type=file]{display:none}.feed{display:flex;flex-direction:column;gap:12px}
   </div>
   <div id="view" class="sec">
     <div class="top"><button class="back" onclick="back()">← Назад</button><h3 id="stitle"></h3></div>
+    <button class="tod-toggle" id="tod-btn" style="display:none" onclick="$('tod-box').classList.toggle('open')">🎭 Правда или действие</button>
+    <div class="tod-box" id="tod-box">
+      <div class="modes"><button class="mbtn act" id="m-soft" onclick="setM('soft')">Нежно 🥰</button><button class="mbtn" id="m-hot" onclick="setM('hot')">Горячо 🔥</button></div>
+      <div class="tod-card" id="tod-txt">Выбери режим и нажми «Правда» или «Действие»</div>
+      <div class="tod-acts"><button class="btn" onclick="pick('t')">Правда 💬</button><button class="btn" onclick="pick('d')">Действие 🔥</button></div>
+      <button class="del" id="tod-send" style="display:none;margin:10px auto 0;color:#ff85b3;font-weight:600" onclick="sendTod()">Отправить карточку в ленту 💌</button>
+    </div>
     <div class="box">
       <label class="flab" id="fw" style="display:none">🎬 Фото или видео<input type="file" id="fin" onchange="fname()"></label>
       <div id="fn" style="font-size:12px;color:#ffb3d1;margin-bottom:8px;text-align:center"></div>
@@ -68,12 +82,13 @@ input[type=file]{display:none}.feed{display:flex;flex-direction:column;gap:12px}
   </div>
 </div>
 <script>
+const $=id=>document.getElementById(id);
 window.onload=()=>{
   const BOT='9079266696:AAFTJwgq42HIwFQgtwLZQzZExbk--CO_qag',db=window.supabase.createClient('https://'+'njftsxnwycpktwyklynv'+'.supabase.co','sb_publishable_rPX6pZCEcTfoMSByOTOyoA_d_wYoKwi');
   const U={1632576585:'Любимый ❤️',2127653753:'Любимая ❤️'},N={album:'Наш альбом 📸',messages:'Послания 💌',moments:'Наши моменты ✨',plans:'Наши планы 🔥'};
   const tg=window.Telegram.WebApp;tg.ready();tg.expand();const uid=tg.initDataUnsafe?.user?.id,me=U[uid];
-  if(!me){document.getElementById('app').innerHTML='<div class="lock"><h2>🔒 Доступ закрыт</h2></div>';return}
-  const $=id=>document.getElementById(id),api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
+  if(!me){$('app').innerHTML='<div class="lock"><h2>🔒 Доступ закрыт</h2></div>';return}
+  const api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
   const notify=t=>Object.keys(U).filter(id=>id!=uid).forEach(id=>{new Image().src=`${api}?chat_id=${id}&text=${encodeURIComponent(t)}`;fetch(`${api}?chat_id=${id}&text=${encodeURIComponent(t)}`,{mode:'no-cors'})});
   const toData=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),m=1000;let w=i.width,h=i.height;if(w>m||h>m){if(w>h){h=Math.round(h*m/w);w=m}else{w=Math.round(w*m/h);h=m}}c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);r(c.toDataURL('image/jpeg',.75))};i.src=URL.createObjectURL(f)});
   const showD=d=>{if(!d)return;const days=Math.max(1,Math.floor((new Date()-new Date(d))/864e5));$('cnt').firstChild.textContent=`Вместе уже ${days} дн. ❤️`};
@@ -85,8 +100,15 @@ window.onload=()=>{
   window.want=()=>{notify(`${me} нажал(а) кнопку: Хочу близости 🥰🔥`);const b=$('wbtn');b.innerText='Сигнал отправлен ❤️‍🔥';setTimeout(()=>b.innerText='Хочу близости 🥰',2500)};
   window.setD=async()=>{const v=$('din').value;if(!v)return;await db.from('items').insert([{section:'date',author:me,content:v}]);showD(v);notify(`${me} обновил(а) дату начала отношений 📅`)};
   window.up=async(t,i)=>{const f=$(i).files[0];if(!f)return;$('sub').innerText='Сохранение...';const url=await toData(f);if(!(await db.from('items').insert([{section:t,author:me,image_url:url}])).error){if(t==='banner')$('ban').style.backgroundImage=`url('${url}')`;else document.body.style.backgroundImage=`url('${url}')`;notify(`${me} обновил(а) ${t==='banner'?'баннер 🖼️':'фон 🎨'}`)}$('sub').innerText='Только для нас двоих'};
-  let cur='';
-  window.go=(s,t)=>{cur=s;$('stitle').innerText=t;$('home').style.display='none';$('view').classList.add('active');$('tin').value='';$('fin').value='';$('fn').innerText='';$('fw').style.display=s==='album'?'block':'none';load()};
+  const CARDS={
+    soft:{t:['Какое моё прикосновение заводит тебя быстрее всего?','Что во мне привлекает тебя сильнее всего прямо сейчас?','Какой наш совместный момент ты вспоминаешь чаще всего?','Где ты больше всего любишь, когда я тебя целую?','Что я могу сделать сегодня вечером, чтобы ты полностью расслабился(ась)?'],d:['Сделай партнёру чувственный массаж шеи и плеч 3 минуты.','Медленно поцелуй партнёра в шею, ключицы и губы.','Прошепчи на ухо то, что больше всего любишь в партнёре.','Обними партнёра сзади и не отпускай целую минуту без слов.','Сделай комплимент каждой части тела партнёра, касаясь её.']},
+    hot:{t:['Опиши самую смелую фантазию со мной, которую ещё не озвучивал(а).','Какое место вне спальни ты бы хотел(а) попробовать для близости?','Что из нашего интимного опыта запомнилось тебе ярче всего?','Какая поза или сценарий возбуждает тебя от одной мысли?','Какой запретный или необычный эксперимент ты хочешь испытать со мной?'],d:['Сними с партнёра одну вещь без помощи рук.','Завяжи партнёру глаза и целуй разные точки тела 2 минуты.','Покажи на мне то, что хочешь получить прямо сейчас.','Оставь страстный поцелуй в самом неожиданном месте.','Возьми инициативу в свои руки на ближайшие 5 минут.']}
+  };
+  let mode='soft',curCard='',cur='';
+  window.setM=m=>{mode=m;$('m-soft').classList.toggle('act',m==='soft');$('m-hot').classList.toggle('act',m==='hot')};
+  window.pick=k=>{const arr=CARDS[mode][k];curCard=(k==='t'?'💬 Правда: ':'🔥 Действие: ')+arr[Math.floor(Math.random()*arr.length)];$('tod-txt').innerText=curCard;$('tod-send').style.display='block'};
+  window.sendTod=()=>{if(!curCard)return;$('tin').value=curCard;save();$('tod-send').style.display='none'};
+  window.go=(s,t)=>{cur=s;$('stitle').innerText=t;$('home').style.display='none';$('view').classList.add('active');$('tin').value='';$('fin').value='';$('fn').innerText='';$('fw').style.display=s==='album'?'block':'none';$('tod-btn').style.display=s==='messages'?'block':'none';$('tod-box').classList.remove('open');load()};
   window.back=()=>{$('view').classList.remove('active');$('home').style.display='block'};
   window.fname=()=>{const f=$('fin').files[0];$('fn').innerText=f?f.name:''};
   const isVid=u=>/\.(mp4|mov|webm|m4v|3gp|avi)(\?|$)/i.test(u);
