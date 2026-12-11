@@ -12,9 +12,10 @@ document.write('<scr'+'ipt src="https://'+'telegram.org'+'/js/telegram-web-app.j
 body{background:#050507 center/cover fixed;color:#fff;font-family:-apple-system,sans-serif;min-height:100vh;padding:16px}
 .header{position:relative;text-align:center;padding:8px 0 18px;font-size:21px;font-weight:700;text-shadow:0 2px 10px #000}
 .bg-edit{position:absolute;right:0;top:6px;background:rgba(255,45,85,.35);backdrop-filter:blur(8px);border:1px solid #ff69b4;color:#fff;padding:6px 10px;border-radius:12px;font-size:12px;font-weight:600}
-.banner{width:100%;height:210px;border-radius:22px;background:linear-gradient(135deg,#4a0e2e,#8f1545) center 25%/cover;position:relative;overflow:hidden;margin-bottom:18px;border:1.5px solid rgba(255,105,180,.4)}
-.banner-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
-.banner-sub{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;text-shadow:0 1px 6px #000}
+.banner{width:100%;height:215px;border-radius:22px;background:linear-gradient(135deg,#4a0e2e,#8f1545) center 25%/cover;position:relative;overflow:hidden;margin-bottom:18px;border:1.5px solid rgba(255,105,180,.4)}
+.banner-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),transparent 60%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;gap:6px}
+.counter{background:rgba(255,45,85,.32);backdrop-filter:blur(8px);border:1px solid rgba(255,130,180,.5);padding:5px 14px;border-radius:20px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000}
+.banner-sub{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;font-weight:600;opacity:.85;text-shadow:0 1px 6px #000}
 .banner-edit{position:absolute;top:12px;right:12px;z-index:5;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{border-radius:20px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:132px;backdrop-filter:blur(8px)}
@@ -39,7 +40,7 @@ input[type=file]{display:none}.feed{display:flex;flex-direction:column;gap:12px}
 <div id="app">
   <div id="home">
     <div class="header">Our Secret ❤️<label class="bg-edit">🎨 Фон<input type="file" id="bg-in" accept="image/*" onchange="up('bg','bg-in')"></label></div>
-    <div class="banner" id="ban"><label class="banner-edit">📷<input type="file" id="ban-in" accept="image/*" onchange="up('banner','ban-in')"></label><div class="banner-overlay"><div class="banner-sub" id="sub">Только для нас двоих</div></div></div>
+    <div class="banner" id="ban"><label class="banner-edit">📷<input type="file" id="ban-in" accept="image/*" onchange="up('banner','ban-in')"></label><div class="banner-overlay"><label class="counter" id="cnt">📅 Указать дату начала<input type="date" id="din" style="position:absolute;opacity:0;width:1px;height:1px" onchange="setD()"></label><div class="banner-sub" id="sub">Только для нас двоих</div></div></div>
     <div class="grid">
       <div class="card pink" onclick="go('album','Наш альбом 📸')"><div class="icon">📸</div><div class="title">Наш альбом</div><div class="desc">Фото и видео</div></div>
       <div class="card red" onclick="go('messages','Послания 💌')"><div class="icon">💌</div><div class="title">Послания</div><div class="desc">Тайные записки</div></div>
@@ -67,10 +68,13 @@ window.onload=()=>{
   const $=id=>document.getElementById(id),api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
   const notify=t=>Object.keys(U).filter(id=>id!=uid).forEach(id=>{new Image().src=`${api}?chat_id=${id}&text=${encodeURIComponent(t)}`;fetch(`${api}?chat_id=${id}&text=${encodeURIComponent(t)}`,{mode:'no-cors'})});
   const toData=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),m=1000;let w=i.width,h=i.height;if(w>m||h>m){if(w>h){h=Math.round(h*m/w);w=m}else{w=Math.round(w*m/h);h=m}}c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);r(c.toDataURL('image/jpeg',.75))};i.src=URL.createObjectURL(f)});
+  const showD=d=>{if(!d)return;const days=Math.max(1,Math.floor((new Date()-new Date(d))/864e5));$('cnt').firstChild.textContent=`Вместе уже ${days} дн. ❤️`};
   (async()=>{
     const{data:b}=await db.from('items').select('image_url').eq('section','banner').order('created_at',{ascending:false}).limit(1);if(b?.[0]?.image_url)$('ban').style.backgroundImage=`url('${b[0].image_url}')`;
     const{data:g}=await db.from('items').select('image_url').eq('section','bg').order('created_at',{ascending:false}).limit(1);if(g?.[0]?.image_url)document.body.style.backgroundImage=`url('${g[0].image_url}')`;
+    const{data:dt}=await db.from('items').select('content').eq('section','date').order('created_at',{ascending:false}).limit(1);if(dt?.[0]?.content)showD(dt[0].content);
   })();
+  window.setD=async()=>{const v=$('din').value;if(!v)return;await db.from('items').insert([{section:'date',author:me,content:v}]);showD(v);notify(`${me} обновил(а) дату начала отношений 📅`)};
   window.up=async(t,i)=>{const f=$(i).files[0];if(!f)return;$('sub').innerText='Сохранение...';const url=await toData(f);if(!(await db.from('items').insert([{section:t,author:me,image_url:url}])).error){if(t==='banner')$('ban').style.backgroundImage=`url('${url}')`;else document.body.style.backgroundImage=`url('${url}')`;notify(`${me} обновил(а) ${t==='banner'?'баннер 🖼️':'фон 🎨'}`)}$('sub').innerText='Только для нас двоих'};
   let cur='';
   window.go=(s,t)=>{cur=s;$('stitle').innerText=t;$('home').style.display='none';$('view').classList.add('active');$('tin').value='';$('fin').value='';$('fn').innerText='';$('fw').style.display=s==='album'?'block':'none';load()};
@@ -78,13 +82,9 @@ window.onload=()=>{
   window.fname=()=>{const f=$('fin').files[0];$('fn').innerText=f?f.name:''};
   const isVid=u=>/\.(mp4|mov|webm|m4v|3gp|avi)(\?|$)/i.test(u);
   async function load(){$('feed').innerHTML='Загрузка...';const{data}=await db.from('items').select('*').eq('section',cur).order('created_at',{ascending:false});$('feed').innerHTML=data?.length?data.map(i=>`<div class="item"><div class="meta"><span>${i.author||''}</span><span>${new Date(i.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>${i.content?`<div>${i.content}</div>`:''}${i.image_url?(isVid(i.image_url)?`<video src="${i.image_url}" class="img" controls playsinline></video>`:`<img src="${i.image_url}" class="img">`):''}<button class="del" onclick="del(${i.id})">Удалить</button></div>`).join(''):'Пока пусто'}
-  window.save=async()=>{
-    const t=$('tin').value.trim(),f=$('fin').files[0];if(!t&&!f)return;$('sbtn').disabled=true;$('sbtn').innerText='Загрузка...';let url=null;
-    if(f&&cur==='album'){const ext=(f.name.split('.').pop()||'').toLowerCase();if(f.type.startsWith('video/')||['mp4','mov','webm','m4v','3gp','avi'].includes(ext)){const fn=`vid_${Date.now()}.${ext||'mp4'}`;const{error}=await db.storage.from('album').upload(fn,f,{contentType:f.type||'video/mp4'});if(error){alert(error.message);$('sbtn').disabled=false;$('sbtn').innerText='Добавить';return}url=db.storage.from('album').getPublicUrl(fn).data.publicUrl}else url=await toData(f)}
-    if(!(await db.from('items').insert([{section:cur,author:me,content:t,image_url:url}])).error)notify(`${me} добавил(а) запись в «${N[cur]}» 🔥`);
-    $('tin').value='';$('fin').value='';$('fn').innerText='';$('sbtn').disabled=false;$('sbtn').innerText='Добавить';load();
-  };
+  window.save=async()=>{const t=$('tin').value.trim(),f=$('fin').files[0];if(!t&&!f)return;$('sbtn').disabled=true;$('sbtn').innerText='Загрузка...';let url=null;if(f&&cur==='album'){const ext=(f.name.split('.').pop()||'').toLowerCase();if(f.type.startsWith('video/')||['mp4','mov','webm','m4v','3gp','avi'].includes(ext)){const fn=`vid_${Date.now()}.${ext||'mp4'}`;const{error}=await db.storage.from('album').upload(fn,f,{contentType:f.type||'video/mp4'});if(error){alert(error.message);$('sbtn').disabled=false;$('sbtn').innerText='Добавить';return}url=db.storage.from('album').getPublicUrl(fn).data.publicUrl}else url=await toData(f)}if(!(await db.from('items').insert([{section:cur,author:me,content:t,image_url:url}])).error)notify(`${me} добавил(а) запись в «${N[cur]}» 🔥`);$('tin').value='';$('fin').value='';$('fn').innerText='';$('sbtn').disabled=false;$('sbtn').innerText='Добавить';load()};
   window.del=async id=>{await db.from('items').delete().eq('id',id);load()};
 };
 </script>
 </body>
+</html>
