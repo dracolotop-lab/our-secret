@@ -5,116 +5,104 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Our Secret ❤️</title>
 <script>
-const u1='https://'+'telegram.org'+'/js/telegram-web-app.js';
-const u2='https://'+'cdn.jsdelivr.net'+'/npm/@supabase/supabase-js@2';
-document.write('<scr'+'ipt src="'+u1+'"></scr'+'ipt>');
-document.write('<scr'+'ipt src="'+u2+'"></scr'+'ipt>');
+const u1='https://'+'telegram.org'+'/js/telegram-web-app.js',u2='https://'+'cdn.jsdelivr.net'+'/npm/@supabase/supabase-js@2';
+document.write('<scr'+'ipt src="'+u1+'"></scr'+'ipt><scr'+'ipt src="'+u2+'"></scr'+'ipt>');
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#0e0e10;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:16px}
-.header{text-align:center;padding:8px 0 18px;font-size:20px;font-weight:700}
-.banner{width:100%;height:175px;border-radius:22px;background:linear-gradient(135deg,#2b1025,#59183a 45%,#1d1226);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid rgba(255,255,255,.08)}
-.banner::before{content:"❤️";font-size:64px;filter:drop-shadow(0 0 20px rgba(255,45,85,.7));margin-bottom:6px}
-.banner-sub{font-size:13px;color:rgba(255,255,255,.75);letter-spacing:1px;text-transform:uppercase}
+body{background:#050507 center/cover fixed;color:#fff;font-family:-apple-system,sans-serif;min-height:100vh;padding:16px}
+.header{position:relative;text-align:center;padding:8px 0 18px;font-size:21px;font-weight:700;text-shadow:0 2px 10px #000}
+.bg-edit{position:absolute;right:0;top:6px;background:rgba(255,45,85,.35);backdrop-filter:blur(8px);border:1px solid #ff69b4;color:#fff;padding:6px 10px;border-radius:12px;font-size:12px;font-weight:600}
+.banner{width:100%;height:210px;border-radius:22px;background:linear-gradient(135deg,#4a0e2e,#8f1545) center 25%/cover;position:relative;overflow:hidden;margin-bottom:18px;border:1.5px solid rgba(255,105,180,.4)}
+.banner-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
+.banner-sub{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;text-shadow:0 1px 6px #000}
+.banner-edit{position:absolute;top:12px;right:12px;z-index:5;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#1c1c1e;border-radius:20px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(255,255,255,.06);cursor:pointer;min-height:130px}
-.card:active{transform:scale(.96);background:#262629}
-.card-icon{font-size:34px;margin-bottom:10px}
-.card-title{font-size:16px;font-weight:600;color:#f5f5f7}
-.card-desc{font-size:11px;color:#8e8e93;margin-top:4px}
-.section-view{display:none}.section-view.active{display:block}
-.top-bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.back-btn{background:#1c1c1e;border:none;color:#fff;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600}
-.section-heading{font-size:20px;font-weight:700}
-.input-box{background:#1c1c1e;border-radius:18px;padding:14px;margin-bottom:18px;border:1px solid rgba(255,255,255,.07)}
-textarea{width:100%;background:#121214;border:1px solid #2c2c2e;border-radius:12px;color:#fff;padding:12px;font-size:15px;resize:none;min-height:80px;font-family:inherit;margin-bottom:10px}
-textarea:focus{outline:none;border-color:#ff2d55}
-.btn-primary{width:100%;background:linear-gradient(135deg,#ff2d55,#d61f47);color:#fff;border:none;border-radius:12px;padding:12px;font-size:15px;font-weight:600}
-.btn-primary:disabled{opacity:.5}
-.file-label{display:block;text-align:center;background:#2c2c2e;color:#fff;padding:12px;border-radius:12px;margin-bottom:10px;font-size:14px;font-weight:600}
+.card{border-radius:20px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:132px;backdrop-filter:blur(8px)}
+.card:active{transform:scale(.95)}
+.pink{background:linear-gradient(145deg,rgba(255,65,145,.85),rgba(190,25,95,.9));border:1px solid rgba(255,160,205,.5)}
+.red{background:linear-gradient(145deg,rgba(235,30,65,.88),rgba(155,12,38,.92));border:1px solid rgba(255,120,140,.5)}
+.icon{font-size:34px;margin-bottom:10px}
+.title{font-size:16px;font-weight:700}
+.desc{font-size:11px;opacity:.85;margin-top:4px}
+.sec{display:none}.sec.active{display:block}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{background:linear-gradient(135deg,#ff2d6f,#c9184a);border:none;color:#fff;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600}
+.box{background:rgba(24,12,20,.9);backdrop-filter:blur(10px);border-radius:18px;padding:14px;margin-bottom:18px;border:1px solid rgba(255,80,140,.3)}
+textarea{width:100%;background:rgba(10,5,10,.85);border:1px solid rgba(255,80,140,.35);border-radius:12px;color:#fff;padding:12px;font-size:15px;resize:none;min-height:80px;font-family:inherit;margin-bottom:10px}
+.btn{width:100%;background:linear-gradient(135deg,#ff3b8d,#e01e4a);color:#fff;border:none;border-radius:12px;padding:12px;font-size:15px;font-weight:700}
+.flab{display:block;text-align:center;background:linear-gradient(135deg,#d91e5b,#9e113c);padding:12px;border-radius:12px;margin-bottom:10px;font-size:14px;font-weight:600}
 input[type=file]{display:none}
 .feed{display:flex;flex-direction:column;gap:12px}
-.item-card{background:#1c1c1e;border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,.05)}
-.item-meta{display:flex;justify-content:space-between;font-size:12px;color:#ff6b8b;font-weight:600;margin-bottom:6px}
-.item-date{color:#8e8e93;font-weight:400}
-.item-text{font-size:15px;line-height:1.45;white-space:pre-wrap;color:#f2f2f7}
-.item-img{width:100%;border-radius:12px;margin-top:8px;display:block}
-.del-btn{background:none;border:none;color:#636366;font-size:12px;margin-top:8px}
-.locked{display:flex;flex-direction:column;align-items:center;justify-content:center;height:85vh;text-align:center;color:#8e8e93}
+.item{background:rgba(24,12,20,.9);backdrop-filter:blur(10px);border-radius:16px;padding:14px;border:1px solid rgba(255,80,140,.25)}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:#ff75a8;font-weight:700;margin-bottom:6px}
+.img{width:100%;border-radius:12px;margin-top:8px}
+.del{background:none;border:none;color:#9e8290;font-size:12px;margin-top:8px}
+.lock{display:flex;flex-direction:column;align-items:center;justify-content:center;height:85vh;text-align:center;color:#8e8e93}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="home-view">
-    <div class="header">Our Secret ❤️</div>
-    <div class="banner"><div class="banner-sub">Только для нас двоих</div></div>
+  <div id="home">
+    <div class="header">Our Secret ❤️<label class="bg-edit">🎨 Фон<input type="file" id="bg-in" accept="image/*" onchange="up('bg','bg-in')"></label></div>
+    <div class="banner" id="ban"><label class="banner-edit">📷<input type="file" id="ban-in" accept="image/*" onchange="up('banner','ban-in')"></label><div class="banner-overlay"><div class="banner-sub" id="sub">Только для нас двоих</div></div></div>
     <div class="grid">
-      <div class="card" onclick="openSection('album','Наш альбом 📸')"><div class="card-icon">📸</div><div class="card-title">Наш альбом</div><div class="card-desc">Приватные фото</div></div>
-      <div class="card" onclick="openSection('messages','Послания 💌')"><div class="card-icon">💌</div><div class="card-title">Послания</div><div class="card-desc">Тайные записки</div></div>
-      <div class="card" onclick="openSection('moments','Наши моменты ✨')"><div class="card-icon">✨</div><div class="card-title">Наши моменты</div><div class="card-desc">Яркие воспоминания</div></div>
-      <div class="card" onclick="openSection('plans','Наши планы 🔥')"><div class="card-icon">🔥</div><div class="card-title">Наши планы</div><div class="card-desc">Желания и фантазии</div></div>
+      <div class="card pink" onclick="go('album','Наш альбом 📸')"><div class="icon">📸</div><div class="title">Наш альбом</div><div class="desc">Приватные фото</div></div>
+      <div class="card red" onclick="go('messages','Послания 💌')"><div class="icon">💌</div><div class="title">Послания</div><div class="desc">Тайные записки</div></div>
+      <div class="card red" onclick="go('moments','Наши моменты ✨')"><div class="icon">✨</div><div class="title">Наши моменты</div><div class="desc">Яркие воспоминания</div></div>
+      <div class="card pink" onclick="go('plans','Наши планы 🔥')"><div class="icon">🔥</div><div class="title">Наши планы</div><div class="desc">Желания и фантазии</div></div>
     </div>
   </div>
-  <div id="section-view" class="section-view">
-    <div class="top-bar"><button class="back-btn" onclick="goHome()">← Назад</button><div class="section-heading" id="sec-title"></div></div>
-    <div class="input-box">
-      <label class="file-label" id="file-wrap" style="display:none">📷 Выбрать фото из галереи<input type="file" id="photo-input" accept="image/*" onchange="previewName()"></label>
-      <div id="file-name" style="font-size:12px;color:#8e8e93;margin-bottom:8px;text-align:center"></div>
-      <textarea id="text-input" placeholder="Напиши здесь..."></textarea>
-      <button class="btn-primary" id="save-btn" onclick="saveItem()">Добавить</button>
+  <div id="view" class="sec">
+    <div class="top"><button class="back" onclick="back()">← Назад</button><h3 id="stitle"></h3></div>
+    <div class="box">
+      <label class="flab" id="fw" style="display:none">📷 Выбрать фото<input type="file" id="fin" accept="image/*" onchange="fname()"></label>
+      <div id="fn" style="font-size:12px;color:#ffb3d1;margin-bottom:8px;text-align:center"></div>
+      <textarea id="tin" placeholder="Напиши здесь..."></textarea>
+      <button class="btn" id="sbtn" onclick="save()">Добавить</button>
     </div>
     <div class="feed" id="feed"></div>
   </div>
 </div>
 <script>
-window.onload=function(){
-  const sbUrl='https://'+'njftsxnwycpktwyklynv'+'.supabase.co';
-  const sbKey='sb_publishable_rPX6pZCEcTfoMSByOTOyoA_d_wYoKwi';
-  const db=window.supabase.createClient(sbUrl,sbKey);
-  const USERS={1632576585:'Любимый ❤️',2127653753:'Любимая ❤️'};
-  const tg=window.Telegram.WebApp;tg.ready();tg.expand();
-  const currentUser=USERS[tg.initDataUnsafe?.user?.id]||null;
-  if(!currentUser){document.getElementById('app').innerHTML='<div class="locked"><div style="font-size:48px;margin-bottom:12px">🔒</div><h2 style="color:#fff;margin-bottom:8px">Доступ закрыт</h2><p>Это приватное пространство создано только для двоих.</p></div>';return}
-  let currentSection='';
-  window.openSection=function(sec,title){
-    currentSection=sec;document.getElementById('sec-title').innerText=title;
-    document.getElementById('home-view').style.display='none';document.getElementById('section-view').classList.add('active');
-    document.getElementById('text-input').value='';document.getElementById('photo-input').value='';document.getElementById('file-name').innerText='';
-    const fw=document.getElementById('file-wrap'),ti=document.getElementById('text-input');
-    fw.style.display=sec==='album'?'block':'none';
-    ti.placeholder=sec==='album'?'Подпись к фото...':sec==='plans'?'Опиши желание или фантазию...':sec==='messages'?'Напиши тайное послание...':'Запиши яркий момент...';
-    loadItems();
-  };
-  window.goHome=function(){document.getElementById('section-view').classList.remove('active');document.getElementById('home-view').style.display='block'};
-  window.previewName=function(){const f=document.getElementById('photo-input').files[0];document.getElementById('file-name').innerText=f?'Выбрано: '+f.name:''};
-  async function loadItems(){
-    const feed=document.getElementById('feed');feed.innerHTML='<div style="text-align:center;color:#8e8e93">Загрузка...</div>';
-    const{data,error}=await db.from('items').select('*').eq('section',currentSection).order('created_at',{ascending:false});
-    if(error){feed.innerHTML='<div style="color:#ff453a">Ошибка загрузки</div>';return}
-    if(!data||!data.length){feed.innerHTML='<div style="text-align:center;color:#8e8e93;padding:20px">Пока пусто. Добавь первую запись!</div>';return}
-    feed.innerHTML=data.map(i=>{
-      const d=new Date(i.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-      const txt=i.content?`<div class="item-text">${i.content.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}</div>`:'';
-      const img=i.image_url?`<img src="${i.image_url}" class="item-img">`:'';
-      return `<div class="item-card"><div class="item-meta"><span>${i.author||''}</span><span class="item-date">${d}</span></div>${txt}${img}<button class="del-btn" onclick="deleteItem(${i.id})">Удалить</button></div>`;
-    }).join('');
-  }
-  window.saveItem=async function(){
-    const btn=document.getElementById('save-btn'),text=document.getElementById('text-input').value.trim(),file=document.getElementById('photo-input').files[0];
-    if(!text&&!file)return;
-    btn.disabled=true;btn.innerText='Сохранение...';
-    let imageUrl=null;
-    if(file&&currentSection==='album'){
-      const fn=`${Date.now()}.${file.name.split('.').pop()}`;
-      const{error}=await db.storage.from('album').upload(fn,file);
-      if(!error){imageUrl=db.storage.from('album').getPublicUrl(fn).data.publicUrl}
+window.onload=()=>{
+  const db=window.supabase.createClient('https://'+'njftsxnwycpktwyklynv'+'.supabase.co','sb_publishable_rPX6pZCEcTfoMSByOTOyoA_d_wYoKwi');
+  const U={1632576585:'Любимый ❤️',2127653753:'Любимая ❤️'},tg=window.Telegram.WebApp;tg.ready();tg.expand();
+  const me=U[tg.initDataUnsafe?.user?.id];
+  if(!me){document.getElementById('app').innerHTML='<div class="lock"><h2>🔒 Доступ закрыт</h2></div>';return}
+  const $=id=>document.getElementById(id);
+  (async()=>{
+    const{data:b}=await db.from('items').select('image_url').eq('section','banner').order('created_at',{ascending:false}).limit(1);
+    if(b?.[0]?.image_url)$('ban').style.backgroundImage=`url('${b[0].image_url}')`;
+    const{data:g}=await db.from('items').select('image_url').eq('section','bg').order('created_at',{ascending:false}).limit(1);
+    if(g?.[0]?.image_url)document.body.style.backgroundImage=`url('${g[0].image_url}')`;
+  })();
+  window.up=async(t,i)=>{
+    const f=$(i).files[0];if(!f)return;$('sub').innerText='Загрузка...';
+    const n=`${t}_${Date.now()}.${f.name.split('.').pop()}`;
+    if(!(await db.storage.from('album').upload(n,f)).error){
+      const url=db.storage.from('album').getPublicUrl(n).data.publicUrl;
+      await db.from('items').insert([{section:t,author:me,image_url:url}]);
+      if(t==='banner')$('ban').style.backgroundImage=`url('${url}')`;else document.body.style.backgroundImage=`url('${url}')`;
     }
-    await db.from('items').insert([{section:currentSection,author:currentUser,content:text,image_url:imageUrl}]);
-    document.getElementById('text-input').value='';document.getElementById('photo-input').value='';document.getElementById('file-name').innerText='';
-    btn.disabled=false;btn.innerText='Добавить';loadItems();
+    $('sub').innerText='Только для нас двоих';
   };
-  window.deleteItem=async function(id){await db.from('items').delete().eq('id',id);loadItems()};
+  let cur='';
+  window.go=(s,t)=>{cur=s;$('stitle').innerText=t;$('home').style.display='none';$('view').classList.add('active');$('tin').value='';$('fin').value='';$('fn').innerText='';$('fw').style.display=s==='album'?'block':'none';load()};
+  window.back=()=>{$('view').classList.remove('active');$('home').style.display='block'};
+  window.fname=()=>{const f=$('fin').files[0];$('fn').innerText=f?f.name:''};
+  async function load(){
+    $('feed').innerHTML='Загрузка...';
+    const{data}=await db.from('items').select('*').eq('section',cur).order('created_at',{ascending:false});
+    $('feed').innerHTML=data?.length?data.map(i=>`<div class="item"><div class="meta"><span>${i.author||''}</span><span>${new Date(i.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>${i.content?`<div>${i.content}</div>`:''}${i.image_url?`<img src="${i.image_url}" class="img">`:''}<button class="del" onclick="del(${i.id})">Удалить</button></div>`).join(''):'Пока пусто';
+  }
+  window.save=async()=>{
+    const t=$('tin').value.trim(),f=$('fin').files[0];if(!t&&!f)return;$('sbtn').disabled=true;let url=null;
+    if(f&&cur==='album'){const n=`${Date.now()}.${f.name.split('.').pop()}`;if(!(await db.storage.from('album').upload(n,f)).error)url=db.storage.from('album').getPublicUrl(n).data.publicUrl}
+    await db.from('items').insert([{section:cur,author:me,content:t,image_url:url}]);
+    $('tin').value='';$('fin').value='';$('fn').innerText='';$('sbtn').disabled=false;load();
+  };
+  window.del=async id=>{await db.from('items').delete().eq('id',id);load()};
 };
 </script>
 </body>
