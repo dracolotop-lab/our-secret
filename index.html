@@ -29,7 +29,7 @@ body{background:#050507 center/cover fixed;color:#fff;font-family:-apple-system,
 .want-wrap{border-radius:19px;margin-bottom:14px}
 .want-btn{width:100%;background:linear-gradient(135deg,#2a0818,#5c0d2e);border:none;border-radius:17px;padding:14px;color:#fff;font-size:16px;font-weight:700;display:block;overflow:hidden}
 .want-btn:active{transform:scale(.97)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card-wrap{border-radius:22px}.card-wrap:active{transform:scale(.95)}
 .card{border-radius:20px;padding:12px;display:flex;align-items:center;justify-content:space-between;min-height:114px;background:radial-gradient(circle at 22% 50%,#5a0c26,#17040b 78%);position:relative;overflow:hidden}
 .c-art{width:46%;display:flex;align-items:center;justify-content:center;position:relative;filter:drop-shadow(0 0 12px rgba(255,45,111,.7))}
@@ -126,7 +126,7 @@ window.onload=async()=>{
     if(e.target.closest('#wbtn')){tg.HapticFeedback?.notificationOccurred('success');for(let i=0;i<7;i++){const h=document.createElement('div');h.className='fly-h';h.innerText=i%2?'❤️':'🔥';h.style.left=(20+Math.random()*60)+'%';h.style.top='48%';h.style.animationDelay=(i*0.08)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}}
   });
   const api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
-  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=19';
+  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=20';
   const notify=(t,sec='',tab='')=>{
     const u=sec?`${baseUrl}&s=${sec}${tab?'&t='+tab:''}`:baseUrl;
     const lbl=tab==='video'?'Открыть Видео 🎬':tab==='photo'?'Открыть Фото 📸':sec?`Открыть «${N[sec]}»`:'Открыть Our Secret ❤️';
