@@ -17,26 +17,34 @@ body{background:#050507 center/cover fixed;color:#fff;font-family:-apple-system,
 .gear{position:absolute;right:0;top:4px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,105,180,.35);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center}
 .cfg{display:none;background:rgba(20,10,18,.88);backdrop-filter:blur(14px);border:1px solid rgba(255,105,180,.4);border-radius:18px;padding:12px;margin-bottom:14px;gap:8px;flex-wrap:wrap}.cfg.open{display:flex}
 .cbtn{flex:1;min-width:30%;background:rgba(255,45,85,.22);border:1px solid rgba(255,130,180,.4);color:#fff;padding:9px 6px;border-radius:12px;font-size:12px;font-weight:600;text-align:center}
-.banner{width:100%;height:220px;border-radius:24px;background:linear-gradient(135deg,#4a0e2e,#8f1545) center 25%/cover;position:relative;overflow:hidden;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+@keyframes spinBorder{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
+.neon-wrap{position:relative;overflow:hidden;padding:2px;box-shadow:0 8px 26px rgba(255,30,86,.35)}
+.neon-wrap::before{content:'';position:absolute;top:50%;left:50%;width:220%;height:220%;background:conic-gradient(transparent 0deg,#ff1e56 80deg,#ffffff 130deg,#ff1e56 180deg,transparent 240deg);animation:spinBorder 3.5s linear infinite;z-index:0}
+.neon-wrap>*{position:relative;z-index:1}
+.ban-wrap{border-radius:25px;margin-bottom:14px}
+.banner{width:100%;height:216px;border-radius:23px;background:linear-gradient(135deg,#4a0e2e,#8f1545) center 25%/cover;position:relative;overflow:hidden}
 .banner-overlay{position:absolute;inset:0;background:linear-gradient(to top,#050507 2%,rgba(5,5,7,.5) 38%,transparent 75%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;gap:5px}
-.counter{background:rgba(255,45,85,.25);backdrop-filter:blur(12px);border:1px solid rgba(255,130,180,.55);padding:5px 15px;border-radius:20px;font-size:13px;font-weight:700;box-shadow:0 0 15px rgba(255,45,111,.35)}
+.counter{background:rgba(255,45,85,.25);backdrop-filter:blur(12px);border:1px solid rgba(255,130,180,.55);padding:5px 15px;border-radius:20px;font-size:13px;font-weight:700}
 .banner-sub{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600;opacity:.8}
-@keyframes pulse{0%,100%{box-shadow:0 0 16px rgba(255,30,86,.45)}50%{box-shadow:0 0 28px rgba(255,77,148,.8)}}
-.want-btn{width:100%;background:linear-gradient(135deg,rgba(255,30,86,.85),rgba(255,77,148,.85));backdrop-filter:blur(10px);border:1px solid rgba(255,180,210,.65);border-radius:18px;padding:14px;margin-bottom:14px;color:#fff;font-size:16px;font-weight:700;animation:pulse 2.5s infinite}
-.want-btn:active{transform:scale(.96)}
+.want-wrap{border-radius:19px;margin-bottom:14px}
+.want-btn{width:100%;background:linear-gradient(135deg,#2a0818,#5c0d2e);border:none;border-radius:17px;padding:14px;color:#fff;font-size:16px;font-weight:700;display:block;overflow:hidden}
+.want-btn:active{transform:scale(.97)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{border-radius:22px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:125px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)}
-.card:active{transform:scale(.95)}
-.pink{background:linear-gradient(145deg,rgba(255,65,145,.28),rgba(190,25,95,.36));border:1px solid rgba(255,130,190,.55)}
-.red{background:linear-gradient(145deg,rgba(235,30,65,.3),rgba(155,12,38,.38));border:1px solid rgba(255,100,130,.55)}
-.icon{font-size:32px;margin-bottom:8px;filter:drop-shadow(0 2px 8px rgba(255,45,111,.5))}.title{font-size:16px;font-weight:700}.desc{font-size:11px;opacity:.85;margin-top:4px}
+.card-wrap{border-radius:23px}
+.card-wrap:active{transform:scale(.95)}
+.card{border-radius:21px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:124px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+.pink{background:linear-gradient(145deg,rgba(45,12,28,.86),rgba(85,16,45,.88))}
+.red{background:linear-gradient(145deg,rgba(42,10,18,.88),rgba(80,12,26,.9))}
+.card::after,.want-btn::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.26),transparent);transform:rotate(25deg);animation:shine 4.5s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:140%}}
+.fly-h{position:fixed;font-size:24px;pointer-events:none;z-index:999;animation:flyUp 1.3s ease-out forwards}
+@keyframes flyUp{0%{transform:translateY(0) scale(.8);opacity:1}100%{transform:translateY(-140px) scale(1.4);opacity:0}}
+.icon{font-size:32px;margin-bottom:8px}.title{font-size:16px;font-weight:700}.desc{font-size:11px;opacity:.85;margin-top:4px}
 .sec{display:none}.sec.active{display:block}.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .back{background:rgba(255,45,111,.35);backdrop-filter:blur(10px);border:1px solid rgba(255,130,180,.45);color:#fff;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600}
-.tabs{display:flex;gap:10px;margin-bottom:14px}
-.tbtn{flex:1;padding:11px;border-radius:14px;border:1px solid rgba(255,105,180,.35);background:rgba(24,12,20,.65);backdrop-filter:blur(10px);color:#fff;font-size:15px;font-weight:700}
-.tbtn.act{background:linear-gradient(135deg,rgba(255,45,111,.75),rgba(255,92,157,.75));border-color:#ffb3d1;box-shadow:0 0 16px rgba(255,45,111,.4)}
-.tod-toggle{width:100%;background:linear-gradient(135deg,rgba(201,24,74,.65),rgba(255,77,148,.65));backdrop-filter:blur(10px);border:1px solid rgba(255,180,210,.5);color:#fff;padding:12px;border-radius:16px;font-size:15px;font-weight:700;margin-bottom:14px}
-.tod-box{display:none;background:rgba(28,10,22,.82);backdrop-filter:blur(14px);border:1px solid #ff4d94;border-radius:18px;padding:14px;margin-bottom:16px;text-align:center}.tod-box.open{display:block}
+.tabs{display:flex;gap:10px;margin-bottom:14px}.tbtn{flex:1;padding:11px;border-radius:14px;border:1px solid rgba(255,105,180,.35);background:rgba(24,12,20,.65);color:#fff;font-size:15px;font-weight:700}.tbtn.act{background:linear-gradient(135deg,rgba(255,45,111,.75),rgba(255,92,157,.75));border-color:#ffb3d1}
+.tod-toggle{width:100%;background:linear-gradient(135deg,rgba(201,24,74,.65),rgba(255,77,148,.65));border:1px solid rgba(255,180,210,.5);color:#fff;padding:12px;border-radius:16px;font-size:15px;font-weight:700;margin-bottom:14px}
+.tod-box{display:none;background:rgba(28,10,22,.82);border:1px solid #ff4d94;border-radius:18px;padding:14px;margin-bottom:16px;text-align:center}.tod-box.open{display:block}
 .modes,.tod-acts{display:flex;gap:8px;margin-bottom:10px}.mbtn{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,105,180,.4);background:rgba(255,255,255,.06);color:#fff;font-weight:600}.mbtn.act{background:#ff2d6f}
 .tod-card{min-height:80px;display:flex;align-items:center;justify-content:center;background:rgba(12,5,10,.7);border-radius:14px;padding:14px;font-size:15px;margin-bottom:12px;border:1px dashed rgba(255,105,180,.4)}
 .box{background:rgba(24,12,20,.72);backdrop-filter:blur(14px);border-radius:18px;padding:14px;margin-bottom:18px;border:1px solid rgba(255,105,180,.35)}
@@ -74,13 +82,13 @@ input[type=file]{display:none}.feed{display:flex;flex-direction:column;gap:12px}
       <label class="cbtn">🖼️ Фото баннера<input type="file" id="ban-in" accept="image/*" onchange="up('banner','ban-in')"></label>
       <button class="cbtn" onclick="resetPin()">🔐 Новый PIN</button>
     </div>
-    <div class="banner" id="ban"><div class="banner-overlay"><label class="counter" id="cnt">📅 Указать дату начала<input type="date" id="din" style="position:absolute;opacity:0;width:1px;height:1px" onchange="setD()"></label><div class="banner-sub" id="sub">Только для нас двоих</div></div></div>
-    <button class="want-btn" id="wbtn" onclick="want()">Хочу близости 🥰</button>
+    <div class="neon-wrap ban-wrap"><div class="banner" id="ban"><div class="banner-overlay"><label class="counter" id="cnt">📅 Указать дату начала<input type="date" id="din" style="position:absolute;opacity:0;width:1px;height:1px" onchange="setD()"></label><div class="banner-sub" id="sub">Только для нас двоих</div></div></div></div>
+    <div class="neon-wrap want-wrap"><button class="want-btn" id="wbtn" onclick="want()">Хочу близости 🥰</button></div>
     <div class="grid">
-      <div class="card pink" onclick="go('album','Наш альбом 📸')"><div class="icon">📸</div><div class="title">Наш альбом</div><div class="desc">Фото и видео</div></div>
-      <div class="card red" onclick="go('messages','Послания 💌')"><div class="icon">💌</div><div class="title">Послания</div><div class="desc">Тайные записки</div></div>
-      <div class="card red" onclick="go('moments','Наши моменты ✨')"><div class="icon">✨</div><div class="title">Наши моменты</div><div class="desc">Воспоминания</div></div>
-      <div class="card pink" onclick="go('plans','Наши планы 🔥')"><div class="icon">🔥</div><div class="title">Наши планы</div><div class="desc">Желания и фантазии</div></div>
+      <div class="neon-wrap card-wrap" onclick="go('album','Наш альбом 📸')"><div class="card pink"><div class="icon">📸</div><div class="title">Наш альбом</div><div class="desc">Фото и видео</div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('messages','Послания 💌')"><div class="card red"><div class="icon">💌</div><div class="title">Послания</div><div class="desc">Тайные записки</div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('moments','Наши моменты ✨')"><div class="card red"><div class="icon">✨</div><div class="title">Наши моменты</div><div class="desc">Воспоминания</div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('plans','Наши планы 🔥')"><div class="card pink"><div class="icon">🔥</div><div class="title">Наши планы</div><div class="desc">Желания и фантазии</div></div></div>
     </div>
   </div>
   <div id="view" class="sec">
@@ -112,8 +120,12 @@ window.onload=async()=>{
   const U={1632576585:'Любимый ❤️',2127653753:'Любимая ❤️'},N={album:'Наш альбом 📸',messages:'Послания 💌',moments:'Наши моменты ✨',plans:'Наши планы 🔥'};
   const tg=window.Telegram.WebApp;tg.ready();tg.expand();const uid=tg.initDataUnsafe?.user?.id,me=U[uid];
   if(!me){$('pin-scr').innerHTML='<div class="lock"><h2>🔒 Доступ закрыт</h2></div>';return}
+  document.addEventListener('click',e=>{
+    if(e.target.closest('button,.card-wrap,.cbtn,.rbtn'))tg.HapticFeedback?.impactOccurred('light');
+    if(e.target.closest('#wbtn')){tg.HapticFeedback?.notificationOccurred('success');for(let i=0;i<7;i++){const h=document.createElement('div');h.className='fly-h';h.innerText=i%2?'❤️':'🔥';h.style.left=(20+Math.random()*60)+'%';h.style.top='48%';h.style.animationDelay=(i*0.08)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}}
+  });
   const api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
-  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=17';
+  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=18';
   const notify=(t,sec='',tab='')=>{
     const u=sec?`${baseUrl}&s=${sec}${tab?'&t='+tab:''}`:baseUrl;
     const lbl=tab==='video'?'Открыть Видео 🎬':tab==='photo'?'Открыть Фото 📸':sec?`Открыть «${N[sec]}»`:'Открыть Our Secret ❤️';
