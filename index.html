@@ -22,23 +22,25 @@ body{background:#050507 center/cover fixed;color:#fff;font-family:-apple-system,
 .neon-wrap::before{content:'';position:absolute;top:50%;left:50%;width:220%;height:220%;background:conic-gradient(transparent 0deg,#ff1e56 80deg,#ffffff 130deg,#ff1e56 180deg,transparent 240deg);animation:spinBorder 3.5s linear infinite;z-index:0}
 .neon-wrap>*{position:relative;z-index:1}
 .ban-wrap{border-radius:25px;margin-bottom:14px}
-.banner{width:100%;height:216px;border-radius:23px;background:linear-gradient(135deg,#4a0e2e,#8f1545) center 25%/cover;position:relative;overflow:hidden}
+.banner{width:100%;height:212px;border-radius:23px;background:linear-gradient(135deg,#4a0e2e,#8f1545) center 25%/cover;position:relative;overflow:hidden}
 .banner-overlay{position:absolute;inset:0;background:linear-gradient(to top,#050507 2%,rgba(5,5,7,.5) 38%,transparent 75%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;gap:5px}
 .counter{background:rgba(255,45,85,.25);backdrop-filter:blur(12px);border:1px solid rgba(255,130,180,.55);padding:5px 15px;border-radius:20px;font-size:13px;font-weight:700}
 .banner-sub{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600;opacity:.8}
 .want-wrap{border-radius:19px;margin-bottom:14px}
 .want-btn{width:100%;background:linear-gradient(135deg,#2a0818,#5c0d2e);border:none;border-radius:17px;padding:14px;color:#fff;font-size:16px;font-weight:700;display:block;overflow:hidden}
 .want-btn:active{transform:scale(.97)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card-wrap{border-radius:23px}.card-wrap:active{transform:scale(.95)}
-.card{border-radius:21px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:124px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
-.pink{background:linear-gradient(145deg,rgba(45,12,28,.86),rgba(85,16,45,.88))}
-.red{background:linear-gradient(145deg,rgba(42,10,18,.88),rgba(80,12,26,.9))}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card-wrap{border-radius:22px}.card-wrap:active{transform:scale(.95)}
+.card{border-radius:20px;padding:12px;display:flex;align-items:center;justify-content:space-between;min-height:114px;background:radial-gradient(circle at 22% 50%,#5a0c26,#17040b 78%);position:relative;overflow:hidden}
+.c-art{width:46%;display:flex;align-items:center;justify-content:center;position:relative;filter:drop-shadow(0 0 12px rgba(255,45,111,.7))}
+.c-art svg{width:64px;height:64px}
+.c-info{width:54%;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;height:88px;text-align:right;z-index:2}
+.title{font-size:15px;font-weight:700;line-height:1.18;text-shadow:0 2px 8px #000}
+.arr{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff2d6f,#c9184a);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 2px 10px rgba(255,45,111,.6)}
 .card::after,.want-btn::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.26),transparent);transform:rotate(25deg);animation:shine 4.5s infinite}
 @keyframes shine{0%{left:-60%}35%,100%{left:140%}}
 .fly-h{position:fixed;font-size:24px;pointer-events:none;z-index:999;animation:flyUp 1.3s ease-out forwards}
 @keyframes flyUp{0%{transform:translateY(0) scale(.8);opacity:1}100%{transform:translateY(-140px) scale(1.4);opacity:0}}
-.icon{font-size:32px;margin-bottom:8px}.title{font-size:16px;font-weight:700}.desc{font-size:11px;opacity:.85;margin-top:4px}
 .sec{display:none}.sec.active{display:block}.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .back{background:rgba(255,45,111,.35);backdrop-filter:blur(10px);border:1px solid rgba(255,130,180,.45);color:#fff;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600}
 .tabs{display:flex;gap:10px;margin-bottom:14px}.tbtn{flex:1;padding:11px;border-radius:14px;border:1px solid rgba(255,105,180,.35);background:rgba(24,12,20,.65);color:#fff;font-size:15px;font-weight:700}.tbtn.act{background:linear-gradient(135deg,rgba(255,45,111,.75),rgba(255,92,157,.75));border-color:#ffb3d1}
@@ -79,40 +81,7 @@ input[type=file]{display:none}.feed{display:flex;flex-direction:column;gap:12px}
     <div class="cfg" id="cfg">
       <label class="cbtn">🎨 Сменить фон<input type="file" id="bg-in" accept="image/*" onchange="up('bg','bg-in')"></label>
       <label class="cbtn">🖼️ Фото баннера<input type="file" id="ban-in" accept="image/*" onchange="up('banner','ban-in')"></label>
-      <button class="cbtn" onclick="resetPin()">🔐 Новый PIN</button>
-    </div>
-    <div class="neon-wrap ban-wrap"><div class="banner" id="ban"><div class="banner-overlay"><label class="counter" id="cnt">📅 Указать дату начала<input type="date" id="din" style="position:absolute;opacity:0;width:1px;height:1px" onchange="setD()"></label><div class="banner-sub" id="sub">Только для нас двоих</div></div></div></div>
-    <div class="neon-wrap want-wrap"><button class="want-btn" id="wbtn" onclick="want()">Хочу близости 🥰</button></div>
-    <div class="grid">
-      <div class="neon-wrap card-wrap" onclick="go('album','Наш альбом 📸')"><div class="card pink"><div class="icon">📸</div><div class="title">Наш альбом</div><div class="desc">Фото и видео</div></div></div>
-      <div class="neon-wrap card-wrap" onclick="go('messages','Послания 💌')"><div class="card red"><div class="icon">💌</div><div class="title">Послания</div><div class="desc">Тайные записки</div></div></div>
-      <div class="neon-wrap card-wrap" onclick="go('moments','Наши моменты ✨')"><div class="card red"><div class="icon">✨</div><div class="title">Наши моменты</div><div class="desc">Воспоминания</div></div></div>
-      <div class="neon-wrap card-wrap" onclick="go('plans','Наши планы 🔥')"><div class="card pink"><div class="icon">🔥</div><div class="title">Наши планы</div><div class="desc">Желания и фантазии</div></div></div>
-    </div>
-  </div>
-  <div id="view" class="sec">
-    <div class="top"><button class="back" onclick="back()">← Назад</button><h3 id="stitle"></h3></div>
-    <div class="tabs" id="alb-tabs" style="display:none">
-      <button class="tbtn act" id="tab-p" onclick="setTab('photo')">Фото 📸 (0)</button>
-      <button class="tbtn" id="tab-v" onclick="setTab('video')">Видео 🎬 (0)</button>
-    </div>
-    <button class="tod-toggle" id="tod-btn" style="display:none" onclick="$('tod-box').classList.toggle('open')">🎭 Правда или действие</button>
-    <div class="tod-box" id="tod-box">
-      <div class="modes"><button class="mbtn act" id="m-soft" onclick="setM('soft')">Нежно 🥰</button><button class="mbtn" id="m-hot" onclick="setM('hot')">Горячо 🔥</button></div>
-      <div class="tod-card" id="tod-txt">Выбери режим и нажми «Правда» или «Действие»</div>
-      <div class="tod-acts"><button class="btn" onclick="pick('t')">Правда 💬</button><button class="btn" onclick="pick('d')">Действие 🔥</button></div>
-      <button class="del" id="tod-send" style="display:none;margin:8px auto 0;color:#ff85b3;font-weight:600" onclick="sendTod()">Отправить карточку в ленту 💌</button>
-    </div>
-    <div class="box">
-      <label class="flab" id="fw" style="display:none">🎬 Фото или видео<input type="file" id="fin" onchange="fname()"></label>
-      <div id="fn" style="font-size:12px;color:#ffb3d1;margin-bottom:8px;text-align:center"></div>
-      <textarea id="tin" placeholder="Напиши здесь..."></textarea>
-      <button class="btn" id="sbtn" onclick="save()">Добавить</button>
-    </div>
-    <div class="feed" id="feed"></div>
-  </div>
-</div>
-<script>
+      <script>
 const $=id=>document.getElementById(id);
 window.onload=async()=>{
   const BOT='9079266696:AAFTJwgq42HIwFQgtwLZQzZExbk--CO_qag',db=window.supabase.createClient('https://'+'njftsxnwycpktwyklynv'+'.supabase.co','sb_publishable_rPX6pZCEcTfoMSByOTOyoA_d_wYoKwi');
@@ -124,7 +93,7 @@ window.onload=async()=>{
     if(e.target.closest('#wbtn')){tg.HapticFeedback?.notificationOccurred('success');for(let i=0;i<7;i++){const h=document.createElement('div');h.className='fly-h';h.innerText=i%2?'❤️':'🔥';h.style.left=(20+Math.random()*60)+'%';h.style.top='48%';h.style.animationDelay=(i*0.08)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}}
   });
   const api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
-  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=18';
+  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=19';
   const notify=(t,sec='',tab='')=>{
     const u=sec?`${baseUrl}&s=${sec}${tab?'&t='+tab:''}`:baseUrl;
     const lbl=tab==='video'?'Открыть Видео 🎬':tab==='photo'?'Открыть Фото 📸':sec?`Открыть «${N[sec]}»`:'Открыть Our Secret ❤️';
@@ -162,6 +131,39 @@ window.onload=async()=>{
       else{$('pin-msg').innerText='Неверный код, попробуйте снова';setTimeout(()=>{curPin='';for(let i=0;i<4;i++)$('d'+i).classList.remove('on')},400)}
     }
   };
+      <button class="cbtn" onclick="resetPin()">🔐 Новый PIN</button>
+    </div>
+    <div class="neon-wrap ban-wrap"><div class="banner" id="ban"><div class="banner-overlay"><label class="counter" id="cnt">📅 Указать дату начала<input type="date" id="din" style="position:absolute;opacity:0;width:1px;height:1px" onchange="setD()"></label><div class="banner-sub" id="sub">Только для нас двоих</div></div></div></div>
+    <div class="neon-wrap want-wrap"><button class="want-btn" id="wbtn" onclick="want()">Хочу близости 🥰</button></div>
+    <div class="grid">
+      <div class="neon-wrap card-wrap" onclick="go('album','Наш альбом 📸')"><div class="card"><div class="c-art" style="font-size:46px">🧸<span style="position:absolute;font-size:24px;bottom:-2px;right:6px">❤️</span></div><div class="c-info"><div class="title">Наш<br>альбом</div><div class="arr">›</div></div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('messages','Послания 💌')"><div class="card"><div class="c-art" style="font-size:46px">💌<span style="position:absolute;font-size:20px;top:-4px;right:4px">✨</span></div><div class="c-info"><div class="title">Послания</div><div class="arr">›</div></div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('moments','Наши моменты ✨')"><div class="card"><div class="c-art"><svg viewBox="0 0 64 64"><path d="M32 54C32 54 10 40 10 23C10 15 16 10 23 10C27 10 30 12 32 15C34 12 37 10 41 10C48 10 54 15 54 23C54 40 32 54 32 54Z" fill="none" stroke="#ff2d6f" stroke-width="3.5" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M38 46C38 46 22 36 22 24C22 18 26 15 31 15C34 15 36 16 38 19C40 16 42 15 45 15C50 15 54 18 54 24C54 36 38 46 38 46Z" fill="none" stroke="#ff85b3" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/></svg></div><div class="c-info"><div class="title">Наши<br>моменты</div><div class="arr">›</div></div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('plans','Наши планы 🔥')"><div class="card"><div class="c-art" style="font-size:46px">🔥<span style="position:absolute;font-size:22px;bottom:-2px;right:6px">❤️‍🔥</span></div><div class="c-info"><div class="title">Наши<br>планы</div><div class="arr">›</div></div></div></div>
+    </div>
+  </div>
+  <div id="view" class="sec">
+    <div class="top"><button class="back" onclick="back()">← Назад</button><h3 id="stitle"></h3></div>
+    <div class="tabs" id="alb-tabs" style="display:none">
+      <button class="tbtn act" id="tab-p" onclick="setTab('photo')">Фото 📸 (0)</button>
+      <button class="tbtn" id="tab-v" onclick="setTab('video')">Видео 🎬 (0)</button>
+    </div>
+    <button class="tod-toggle" id="tod-btn" style="display:none" onclick="$('tod-box').classList.toggle('open')">🎭 Правда или действие</button>
+    <div class="tod-box" id="tod-box">
+      <div class="modes"><button class="mbtn act" id="m-soft" onclick="setM('soft')">Нежно 🥰</button><button class="mbtn" id="m-hot" onclick="setM('hot')">Горячо 🔥</button></div>
+      <div class="tod-card" id="tod-txt">Выбери режим и нажми «Правда» или «Действие»</div>
+      <div class="tod-acts"><button class="btn" onclick="pick('t')">Правда 💬</button><button class="btn" onclick="pick('d')">Действие 🔥</button></div>
+      <button class="del" id="tod-send" style="display:none;margin:8px auto 0;color:#ff85b3;font-weight:600" onclick="sendTod()">Отправить карточку в ленту 💌</button>
+    </div>
+    <div class="box">
+      <label class="flab" id="fw" style="display:none">🎬 Фото или видео<input type="file" id="fin" onchange="fname()"></label>
+      <div id="fn" style="font-size:12px;color:#ffb3d1;margin-bottom:8px;text-align:center"></div>
+      <textarea id="tin" placeholder="Напиши здесь..."></textarea>
+      <button class="btn" id="sbtn" onclick="save()">Добавить</button>
+    </div>
+    <div class="feed" id="feed"></div>
+  </div>
+</div>
   (async()=>{
     const{data:b}=await db.from('items').select('image_url').eq('section','banner').order('created_at',{ascending:false}).limit(1);if(b?.[0]?.image_url)$('ban').style.backgroundImage=`url('${b[0].image_url}')`;
     const{data:g}=await db.from('items').select('image_url').eq('section','bg').order('created_at',{ascending:false}).limit(1);if(g?.[0]?.image_url)document.body.style.backgroundImage=`url('${g[0].image_url}')`;
@@ -190,3 +192,4 @@ window.onload=async()=>{
 </script>
 </body>
 </html>
+      
