@@ -29,9 +29,8 @@ body{background:#050507 center/cover fixed;color:#fff;font-family:-apple-system,
 .want-wrap{border-radius:19px;margin-bottom:14px}
 .want-btn{width:100%;background:linear-gradient(135deg,#2a0818,#5c0d2e);border:none;border-radius:17px;padding:14px;color:#fff;font-size:16px;font-weight:700;display:block;overflow:hidden}
 .want-btn:active{transform:scale(.97)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card-wrap{border-radius:23px}
-.card-wrap:active{transform:scale(.95)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card-wrap{border-radius:23px}.card-wrap:active{transform:scale(.95)}
 .card{border-radius:21px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:124px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
 .pink{background:linear-gradient(145deg,rgba(45,12,28,.86),rgba(85,16,45,.88))}
 .red{background:linear-gradient(145deg,rgba(42,10,18,.88),rgba(80,12,26,.9))}
@@ -163,7 +162,7 @@ window.onload=async()=>{
       else{$('pin-msg').innerText='Неверный код, попробуйте снова';setTimeout(()=>{curPin='';for(let i=0;i<4;i++)$('d'+i).classList.remove('on')},400)}
     }
   };
-    (async()=>{
+  (async()=>{
     const{data:b}=await db.from('items').select('image_url').eq('section','banner').order('created_at',{ascending:false}).limit(1);if(b?.[0]?.image_url)$('ban').style.backgroundImage=`url('${b[0].image_url}')`;
     const{data:g}=await db.from('items').select('image_url').eq('section','bg').order('created_at',{ascending:false}).limit(1);if(g?.[0]?.image_url)document.body.style.backgroundImage=`url('${g[0].image_url}')`;
     const{data:dt}=await db.from('items').select('content').eq('section','date').order('created_at',{ascending:false}).limit(1);if(dt?.[0]?.content)showD(dt[0].content);
