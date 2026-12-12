@@ -81,7 +81,40 @@ input[type=file]{display:none}.feed{display:flex;flex-direction:column;gap:12px}
     <div class="cfg" id="cfg">
       <label class="cbtn">🎨 Сменить фон<input type="file" id="bg-in" accept="image/*" onchange="up('bg','bg-in')"></label>
       <label class="cbtn">🖼️ Фото баннера<input type="file" id="ban-in" accept="image/*" onchange="up('banner','ban-in')"></label>
-      <script>
+      <button class="cbtn" onclick="resetPin()">🔐 Новый PIN</button>
+    </div>
+    <div class="neon-wrap ban-wrap"><div class="banner" id="ban"><div class="banner-overlay"><label class="counter" id="cnt">📅 Указать дату начала<input type="date" id="din" style="position:absolute;opacity:0;width:1px;height:1px" onchange="setD()"></label><div class="banner-sub" id="sub">Только для нас двоих</div></div></div></div>
+    <div class="neon-wrap want-wrap"><button class="want-btn" id="wbtn" onclick="want()">Хочу близости 🥰</button></div>
+    <div class="grid">
+      <div class="neon-wrap card-wrap" onclick="go('album','Наш альбом 📸')"><div class="card"><div class="c-art" style="font-size:46px">🧸<span style="position:absolute;font-size:24px;bottom:-2px;right:6px">❤️</span></div><div class="c-info"><div class="title">Наш<br>альбом</div><div class="arr">›</div></div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('messages','Послания 💌')"><div class="card"><div class="c-art" style="font-size:46px">💌<span style="position:absolute;font-size:20px;top:-4px;right:4px">✨</span></div><div class="c-info"><div class="title">Послания</div><div class="arr">›</div></div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('moments','Наши моменты ✨')"><div class="card"><div class="c-art"><svg viewBox="0 0 64 64"><path d="M32 54C32 54 10 40 10 23C10 15 16 10 23 10C27 10 30 12 32 15C34 12 37 10 41 10C48 10 54 15 54 23C54 40 32 54 32 54Z" fill="none" stroke="#ff2d6f" stroke-width="3.5" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M38 46C38 46 22 36 22 24C22 18 26 15 31 15C34 15 36 16 38 19C40 16 42 15 45 15C50 15 54 18 54 24C54 36 38 46 38 46Z" fill="none" stroke="#ff85b3" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/></svg></div><div class="c-info"><div class="title">Наши<br>моменты</div><div class="arr">›</div></div></div></div>
+      <div class="neon-wrap card-wrap" onclick="go('plans','Наши планы 🔥')"><div class="card"><div class="c-art" style="font-size:46px">🔥<span style="position:absolute;font-size:22px;bottom:-2px;right:6px">❤️‍🔥</span></div><div class="c-info"><div class="title">Наши<br>планы</div><div class="arr">›</div></div></div></div>
+    </div>
+  </div>
+  <div id="view" class="sec">
+    <div class="top"><button class="back" onclick="back()">← Назад</button><h3 id="stitle"></h3></div>
+    <div class="tabs" id="alb-tabs" style="display:none">
+      <button class="tbtn act" id="tab-p" onclick="setTab('photo')">Фото 📸 (0)</button>
+      <button class="tbtn" id="tab-v" onclick="setTab('video')">Видео 🎬 (0)</button>
+    </div>
+    <button class="tod-toggle" id="tod-btn" style="display:none" onclick="$('tod-box').classList.toggle('open')">🎭 Правда или действие</button>
+    <div class="tod-box" id="tod-box">
+      <div class="modes"><button class="mbtn act" id="m-soft" onclick="setM('soft')">Нежно 🥰</button><button class="mbtn" id="m-hot" onclick="setM('hot')">Горячо 🔥</button></div>
+      <div class="tod-card" id="tod-txt">Выбери режим и нажми «Правда» или «Действие»</div>
+      <div class="tod-acts"><button class="btn" onclick="pick('t')">Правда 💬</button><button class="btn" onclick="pick('d')">Действие 🔥</button></div>
+      <button class="del" id="tod-send" style="display:none;margin:8px auto 0;color:#ff85b3;font-weight:600" onclick="sendTod()">Отправить карточку в ленту 💌</button>
+    </div>
+    <div class="box">
+      <label class="flab" id="fw" style="display:none">🎬 Фото или видео<input type="file" id="fin" onchange="fname()"></label>
+      <div id="fn" style="font-size:12px;color:#ffb3d1;margin-bottom:8px;text-align:center"></div>
+      <textarea id="tin" placeholder="Напиши здесь..."></textarea>
+      <button class="btn" id="sbtn" onclick="save()">Добавить</button>
+    </div>
+    <div class="feed" id="feed"></div>
+  </div>
+</div>
+<script>
 const $=id=>document.getElementById(id);
 window.onload=async()=>{
   const BOT='9079266696:AAFTJwgq42HIwFQgtwLZQzZExbk--CO_qag',db=window.supabase.createClient('https://'+'njftsxnwycpktwyklynv'+'.supabase.co','sb_publishable_rPX6pZCEcTfoMSByOTOyoA_d_wYoKwi');
@@ -131,40 +164,7 @@ window.onload=async()=>{
       else{$('pin-msg').innerText='Неверный код, попробуйте снова';setTimeout(()=>{curPin='';for(let i=0;i<4;i++)$('d'+i).classList.remove('on')},400)}
     }
   };
-      <button class="cbtn" onclick="resetPin()">🔐 Новый PIN</button>
-    </div>
-    <div class="neon-wrap ban-wrap"><div class="banner" id="ban"><div class="banner-overlay"><label class="counter" id="cnt">📅 Указать дату начала<input type="date" id="din" style="position:absolute;opacity:0;width:1px;height:1px" onchange="setD()"></label><div class="banner-sub" id="sub">Только для нас двоих</div></div></div></div>
-    <div class="neon-wrap want-wrap"><button class="want-btn" id="wbtn" onclick="want()">Хочу близости 🥰</button></div>
-    <div class="grid">
-      <div class="neon-wrap card-wrap" onclick="go('album','Наш альбом 📸')"><div class="card"><div class="c-art" style="font-size:46px">🧸<span style="position:absolute;font-size:24px;bottom:-2px;right:6px">❤️</span></div><div class="c-info"><div class="title">Наш<br>альбом</div><div class="arr">›</div></div></div></div>
-      <div class="neon-wrap card-wrap" onclick="go('messages','Послания 💌')"><div class="card"><div class="c-art" style="font-size:46px">💌<span style="position:absolute;font-size:20px;top:-4px;right:4px">✨</span></div><div class="c-info"><div class="title">Послания</div><div class="arr">›</div></div></div></div>
-      <div class="neon-wrap card-wrap" onclick="go('moments','Наши моменты ✨')"><div class="card"><div class="c-art"><svg viewBox="0 0 64 64"><path d="M32 54C32 54 10 40 10 23C10 15 16 10 23 10C27 10 30 12 32 15C34 12 37 10 41 10C48 10 54 15 54 23C54 40 32 54 32 54Z" fill="none" stroke="#ff2d6f" stroke-width="3.5" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M38 46C38 46 22 36 22 24C22 18 26 15 31 15C34 15 36 16 38 19C40 16 42 15 45 15C50 15 54 18 54 24C54 36 38 46 38 46Z" fill="none" stroke="#ff85b3" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/></svg></div><div class="c-info"><div class="title">Наши<br>моменты</div><div class="arr">›</div></div></div></div>
-      <div class="neon-wrap card-wrap" onclick="go('plans','Наши планы 🔥')"><div class="card"><div class="c-art" style="font-size:46px">🔥<span style="position:absolute;font-size:22px;bottom:-2px;right:6px">❤️‍🔥</span></div><div class="c-info"><div class="title">Наши<br>планы</div><div class="arr">›</div></div></div></div>
-    </div>
-  </div>
-  <div id="view" class="sec">
-    <div class="top"><button class="back" onclick="back()">← Назад</button><h3 id="stitle"></h3></div>
-    <div class="tabs" id="alb-tabs" style="display:none">
-      <button class="tbtn act" id="tab-p" onclick="setTab('photo')">Фото 📸 (0)</button>
-      <button class="tbtn" id="tab-v" onclick="setTab('video')">Видео 🎬 (0)</button>
-    </div>
-    <button class="tod-toggle" id="tod-btn" style="display:none" onclick="$('tod-box').classList.toggle('open')">🎭 Правда или действие</button>
-    <div class="tod-box" id="tod-box">
-      <div class="modes"><button class="mbtn act" id="m-soft" onclick="setM('soft')">Нежно 🥰</button><button class="mbtn" id="m-hot" onclick="setM('hot')">Горячо 🔥</button></div>
-      <div class="tod-card" id="tod-txt">Выбери режим и нажми «Правда» или «Действие»</div>
-      <div class="tod-acts"><button class="btn" onclick="pick('t')">Правда 💬</button><button class="btn" onclick="pick('d')">Действие 🔥</button></div>
-      <button class="del" id="tod-send" style="display:none;margin:8px auto 0;color:#ff85b3;font-weight:600" onclick="sendTod()">Отправить карточку в ленту 💌</button>
-    </div>
-    <div class="box">
-      <label class="flab" id="fw" style="display:none">🎬 Фото или видео<input type="file" id="fin" onchange="fname()"></label>
-      <div id="fn" style="font-size:12px;color:#ffb3d1;margin-bottom:8px;text-align:center"></div>
-      <textarea id="tin" placeholder="Напиши здесь..."></textarea>
-      <button class="btn" id="sbtn" onclick="save()">Добавить</button>
-    </div>
-    <div class="feed" id="feed"></div>
-  </div>
-</div>
-  (async()=>{
+    (async()=>{
     const{data:b}=await db.from('items').select('image_url').eq('section','banner').order('created_at',{ascending:false}).limit(1);if(b?.[0]?.image_url)$('ban').style.backgroundImage=`url('${b[0].image_url}')`;
     const{data:g}=await db.from('items').select('image_url').eq('section','bg').order('created_at',{ascending:false}).limit(1);if(g?.[0]?.image_url)document.body.style.backgroundImage=`url('${g[0].image_url}')`;
     const{data:dt}=await db.from('items').select('content').eq('section','date').order('created_at',{ascending:false}).limit(1);if(dt?.[0]?.content)showD(dt[0].content);
@@ -192,4 +192,3 @@ window.onload=async()=>{
 </script>
 </body>
 </html>
-      
