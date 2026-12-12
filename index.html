@@ -113,7 +113,7 @@ window.onload=async()=>{
   const tg=window.Telegram.WebApp;tg.ready();tg.expand();const uid=tg.initDataUnsafe?.user?.id,me=U[uid];
   if(!me){$('pin-scr').innerHTML='<div class="lock"><h2>🔒 Доступ закрыт</h2></div>';return}
   const api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
-  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=15';
+  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=17';
   const notify=(t,sec='',tab='')=>{
     const u=sec?`${baseUrl}&s=${sec}${tab?'&t='+tab:''}`:baseUrl;
     const lbl=tab==='video'?'Открыть Видео 🎬':tab==='photo'?'Открыть Фото 📸':sec?`Открыть «${N[sec]}»`:'Открыть Our Secret ❤️';
@@ -151,7 +151,7 @@ window.onload=async()=>{
       else{$('pin-msg').innerText='Неверный код, попробуйте снова';setTimeout(()=>{curPin='';for(let i=0;i<4;i++)$('d'+i).classList.remove('on')},400)}
     }
   };
-  (async()=>{
+    (async()=>{
     const{data:b}=await db.from('items').select('image_url').eq('section','banner').order('created_at',{ascending:false}).limit(1);if(b?.[0]?.image_url)$('ban').style.backgroundImage=`url('${b[0].image_url}')`;
     const{data:g}=await db.from('items').select('image_url').eq('section','bg').order('created_at',{ascending:false}).limit(1);if(g?.[0]?.image_url)document.body.style.backgroundImage=`url('${g[0].image_url}')`;
     const{data:dt}=await db.from('items').select('content').eq('section','date').order('created_at',{ascending:false}).limit(1);if(dt?.[0]?.content)showD(dt[0].content);
@@ -173,7 +173,7 @@ window.onload=async()=>{
   }
   window.react=async(id,e)=>{await db.from('items').insert([{section:'react',author:me,content:`${id}:${e}`}]);notify(`${me} поставил(а) реакцию ${e} на твоё послание 💌`,'messages');load()};
   window.addC=async id=>{const inp=$(`ci-${id}`),v=inp.value.trim();if(!v)return;inp.value='';await db.from('items').insert([{section:'comment',author:me,content:`${id}:${v}`}]);notify(`${me} прокомментировал(а) твоё послание 💬`,'messages');load()};
-    window.save=async()=>{const t=$('tin').value.trim(),f=$('fin').files[0];if(!t&&!f)return;$('sbtn').disabled=true;$('sbtn').innerText='Загрузка...';let url=null,vid=false;if(f&&cur==='album'){const ext=(f.name.split('.').pop()||'').toLowerCase();if(f.type.startsWith('video/')||['mp4','mov','webm','m4v','3gp','avi'].includes(ext)){vid=true;const fn=`vid_${Date.now()}.${ext||'mp4'}`;const{error}=await db.storage.from('album').upload(fn,f,{contentType:f.type||'video/mp4'});if(error){alert(error.message);$('sbtn').disabled=false;$('sbtn').innerText='Добавить';return}url=db.storage.from('album').getPublicUrl(fn).data.publicUrl}else url=await toData(f)}if(!(await db.from('items').insert([{section:cur,author:me,content:t,image_url:url}])).error){const tb=(cur==='album'&&url)?(vid?'video':'photo'):'';notify(`${me} добавил(а) запись в «${N[cur]}» 🔥`,cur,tb)}$('tin').value='';$('fin').value='';$('fn').innerText='';$('sbtn').disabled=false;$('sbtn').innerText='Добавить';if(cur==='album'&&url)setTab(vid?'video':'photo');else load()};
+  window.save=async()=>{const t=$('tin').value.trim(),f=$('fin').files[0];if(!t&&!f)return;$('sbtn').disabled=true;$('sbtn').innerText='Загрузка...';let url=null,vid=false;if(f&&cur==='album'){const ext=(f.name.split('.').pop()||'').toLowerCase();if(f.type.startsWith('video/')||['mp4','mov','webm','m4v','3gp','avi'].includes(ext)){vid=true;const fn=`vid_${Date.now()}.${ext||'mp4'}`;const{error}=await db.storage.from('album').upload(fn,f,{contentType:f.type||'video/mp4'});if(error){alert(error.message);$('sbtn').disabled=false;$('sbtn').innerText='Добавить';return}url=db.storage.from('album').getPublicUrl(fn).data.publicUrl}else url=await toData(f)}if(!(await db.from('items').insert([{section:cur,author:me,content:t,image_url:url}])).error){const tb=(cur==='album'&&url)?(vid?'video':'photo'):'';notify(`${me} добавил(а) запись в «${N[cur]}» 🔥`,cur,tb)}$('tin').value='';$('fin').value='';$('fn').innerText='';$('sbtn').disabled=false;$('sbtn').innerText='Добавить';if(cur==='album'&&url)setTab(vid?'video':'photo');else load()};
   window.del=async id=>{await db.from('items').delete().eq('id',id);load()};
 };
 </script>
