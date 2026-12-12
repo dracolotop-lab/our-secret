@@ -28,6 +28,9 @@ body{background:#050507 center/cover fixed;color:#fff;font-family:-apple-system,
 .icon{font-size:32px;margin-bottom:8px}.title{font-size:16px;font-weight:700}.desc{font-size:11px;opacity:.85;margin-top:4px}
 .sec{display:none}.sec.active{display:block}.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .back{background:linear-gradient(135deg,#ff2d6f,#c9184a);border:none;color:#fff;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600}
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+.tbtn{flex:1;padding:11px;border-radius:14px;border:1px solid rgba(255,105,180,.4);background:rgba(24,12,20,.85);color:#fff;font-size:15px;font-weight:700}
+.tbtn.act{background:linear-gradient(135deg,#ff2d6f,#ff5c9d);border-color:#ffb3d1;box-shadow:0 4px 14px rgba(255,45,111,.4)}
 .tod-toggle{width:100%;background:linear-gradient(135deg,#c9184a,#ff4d94);border:1px solid rgba(255,180,210,.5);color:#fff;padding:12px;border-radius:16px;font-size:15px;font-weight:700;margin-bottom:14px}
 .tod-box{display:none;background:rgba(34,12,26,.95);border:1px solid #ff4d94;border-radius:18px;padding:14px;margin-bottom:16px;text-align:center}.tod-box.open{display:block}
 .modes,.tod-acts{display:flex;gap:8px;margin-bottom:10px}.mbtn{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,105,180,.4);background:rgba(255,255,255,.06);color:#fff;font-weight:600}.mbtn.act{background:#ff2d6f}
@@ -73,6 +76,10 @@ input[type=file]{display:none}.feed{display:flex;flex-direction:column;gap:12px}
   </div>
   <div id="view" class="sec">
     <div class="top"><button class="back" onclick="back()">← Назад</button><h3 id="stitle"></h3></div>
+    <div class="tabs" id="alb-tabs" style="display:none">
+      <button class="tbtn act" id="tab-p" onclick="setTab('photo')">Фото 📸 (0)</button>
+      <button class="tbtn" id="tab-v" onclick="setTab('video')">Видео 🎬 (0)</button>
+    </div>
     <button class="tod-toggle" id="tod-btn" style="display:none" onclick="$('tod-box').classList.toggle('open')">🎭 Правда или действие</button>
     <div class="tod-box" id="tod-box">
       <div class="modes"><button class="mbtn act" id="m-soft" onclick="setM('soft')">Нежно 🥰</button><button class="mbtn" id="m-hot" onclick="setM('hot')">Горячо 🔥</button></div>
@@ -96,6 +103,31 @@ window.onload=async()=>{
   const U={1632576585:'Любимый ❤️',2127653753:'Любимая ❤️'},N={album:'Наш альбом 📸',messages:'Послания 💌',moments:'Наши моменты ✨',plans:'Наши планы 🔥'};
   const tg=window.Telegram.WebApp;tg.ready();tg.expand();const uid=tg.initDataUnsafe?.user?.id,me=U[uid];
   if(!me){$('pin-scr').innerHTML='<div class="lock"><h2>🔒 Доступ закрыт</h2></div>';return}
+  const api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
+  const baseUrl='https://'+'dracolotop-lab'+'.github.io/our-secret/?v=14';
+  const notify=(t,sec='',tab='')=>{
+    const u=sec?`${baseUrl}&s=${sec}${tab?'&t='+tab:''}`:baseUrl;
+    const lbl=tab==='video'?'Открыть Видео 🎬':tab==='photo'?'Открыть Фото 📸':sec?`Открыть «${N[sec]}»`:'Открыть Our Secret ❤️';
+    const kb=encodeURIComponent(JSON.stringify({inline_keyboard:[[{text:lbl,web_app:{url:u}}]]}));
+    Object.keys(U).filter(id=>id!=uid).forEach(id=>{const q=`${api}?chat_id=${id}&text=${encodeURIComponent(t)}&reply_markup=${kb}`;new Image().src=q;fetch(q,{mode:'no-cors'})});
+  };
+  const toData=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),m=1000;let w=i.width,h=i.height;if(w>m||h>m){if(w>h){h=Math.round(h*m/w);w=m}else{w=Math.round(w*m/h);h=m}}c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);r(c.toDataURL('image/jpeg',.75))};i.src=URL.createObjectURL(f)});
+  const showD=d=>{if(!d)return;const days=Math.max(1,Math.floor((new Date()-new Date(d))/864e5));$('cnt').firstChild.textContent=`Вместе уже ${days} дн. ❤️`};
+  const CARDS={soft:{t:['Какое моё прикосновение заводит тебя быстрее всего?','Что во мне привлекает тебя сильнее всего прямо сейчас?','Какой наш совместный момент ты вспоминаешь чаще всего?'],d:['Сделай партнёру чувственный массаж шеи и плеч 3 минуты.','Медленно поцелуй партнёра в шею, ключицы и губы.','Прошепчи на ухо то, что больше всего любишь в партнёре.']},hot:{t:['Опиши самую смелую фантазию со мной, которую ещё не озвучивал(а).','Какое место вне спальни ты бы хотел(а) попробовать для близости?','Что из нашего интимного опыта запомнилось тебе ярче всего?'],d:['Сними с партнёра одну вещь без помощи рук.','Завяжи партнёру глаза и целуй разные точки тела 2 минуты.','Покажи на мне то, что хочешь получить прямо сейчас.']}};
+  let mode='soft',curCard='',cur='',albTab='photo';
+  window.setTab=t=>{albTab=t;$('tab-p').classList.toggle('act',t==='photo');$('tab-v').classList.toggle('act',t==='video');load()};
+  window.setM=m=>{mode=m;$('m-soft').classList.toggle('act',m==='soft');$('m-hot').classList.toggle('act',m==='hot')};
+  window.pick=k=>{const arr=CARDS[mode][k];curCard=(k==='t'?'💬 Правда: ':'🔥 Действие: ')+arr[Math.floor(Math.random()*arr.length)];$('tod-txt').innerText=curCard;$('tod-send').style.display='block'};
+  window.sendTod=()=>{if(!curCard)return;$('tin').value=curCard;save();$('tod-send').style.display='none'};
+  window.go=(s,t)=>{cur=s;$('stitle').innerText=t||N[s];$('home').style.display='none';$('view').classList.add('active');$('tin').value='';$('fin').value='';$('fn').innerText='';$('fw').style.display=s==='album'?'block':'none';$('alb-tabs').style.display=s==='album'?'flex':'none';$('tod-btn').style.display=s==='messages'?'block':'none';$('tod-box').classList.remove('open');load()};
+  window.back=()=>{$('view').classList.remove('active');$('home').style.display='block'};
+  window.fname=()=>{const f=$('fin').files[0];$('fn').innerText=f?f.name:''};
+  const isVid=u=>/\.(mp4|mov|webm|m4v|3gp|avi)(\?|$)/i.test(u);
+  const startApp=()=>{
+    $('pin-scr').style.display='none';$('app').style.display='block';
+    const p=new URLSearchParams(location.search),s=p.get('s'),t=p.get('t');
+    if(s&&N[s]){if(s==='album'&&t)albTab=t;$('tab-p').classList.toggle('act',albTab==='photo');$('tab-v').classList.toggle('act',albTab==='video');go(s,N[s])}
+  };
   let savedPin=null,curPin='';
   const{data:pData}=await db.from('items').select('content').eq('section','pin').order('created_at',{ascending:false}).limit(1);
   savedPin=pData?.[0]?.content||null;
@@ -104,15 +136,11 @@ window.onload=async()=>{
     if(k==='x')curPin=curPin.slice(0,-1);else if(curPin.length<4)curPin+=k;
     for(let i=0;i<4;i++)$('d'+i).classList.toggle('on',i<curPin.length);
     if(curPin.length===4){
-      if(!savedPin){await db.from('items').insert([{section:'pin',author:me,content:curPin}]);$('pin-scr').style.display='none';$('app').style.display='block'}
-      else if(curPin===savedPin){$('pin-scr').style.display='none';$('app').style.display='block'}
+      if(!savedPin){await db.from('items').insert([{section:'pin',author:me,content:curPin}]);startApp()}
+      else if(curPin===savedPin)startApp();
       else{$('pin-msg').innerText='Неверный код, попробуйте снова';setTimeout(()=>{curPin='';for(let i=0;i<4;i++)$('d'+i).classList.remove('on')},400)}
     }
   };
-  const api='https://'+'api.telegram.org'+'/bot'+BOT+'/sendMessage';
-  const notify=t=>Object.keys(U).filter(id=>id!=uid).forEach(id=>{new Image().src=`${api}?chat_id=${id}&text=${encodeURIComponent(t)}`;fetch(`${api}?chat_id=${id}&text=${encodeURIComponent(t)}`,{mode:'no-cors'})});
-  const toData=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),m=1000;let w=i.width,h=i.height;if(w>m||h>m){if(w>h){h=Math.round(h*m/w);w=m}else{w=Math.round(w*m/h);h=m}}c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);r(c.toDataURL('image/jpeg',.75))};i.src=URL.createObjectURL(f)});
-  const showD=d=>{if(!d)return;const days=Math.max(1,Math.floor((new Date()-new Date(d))/864e5));$('cnt').firstChild.textContent=`Вместе уже ${days} дн. ❤️`};
   (async()=>{
     const{data:b}=await db.from('items').select('image_url').eq('section','banner').order('created_at',{ascending:false}).limit(1);if(b?.[0]?.image_url)$('ban').style.backgroundImage=`url('${b[0].image_url}')`;
     const{data:g}=await db.from('items').select('image_url').eq('section','bg').order('created_at',{ascending:false}).limit(1);if(g?.[0]?.image_url)document.body.style.backgroundImage=`url('${g[0].image_url}')`;
@@ -121,19 +149,21 @@ window.onload=async()=>{
   window.want=()=>{notify(`${me} нажал(а) кнопку: Хочу близости 🥰🔥`);const b=$('wbtn');b.innerText='Сигнал отправлен ❤️‍🔥';setTimeout(()=>b.innerText='Хочу близости 🥰',2500)};
   window.setD=async()=>{const v=$('din').value;if(!v)return;await db.from('items').insert([{section:'date',author:me,content:v}]);showD(v);notify(`${me} обновил(а) дату начала отношений 📅`)};
   window.up=async(t,i)=>{const f=$(i).files[0];if(!f)return;$('sub').innerText='Сохранение...';const url=await toData(f);if(!(await db.from('items').insert([{section:t,author:me,image_url:url}])).error){if(t==='banner')$('ban').style.backgroundImage=`url('${url}')`;else document.body.style.backgroundImage=`url('${url}')`;notify(`${me} обновил(а) ${t==='banner'?'баннер 🖼️':'фон 🎨'}`)}$('sub').innerText='Только для нас двоих'};
-  const CARDS={soft:{t:['Какое моё прикосновение заводит тебя быстрее всего?','Что во мне привлекает тебя сильнее всего прямо сейчас?','Какой наш совместный момент ты вспоминаешь чаще всего?'],d:['Сделай партнёру чувственный массаж шеи и плеч 3 минуты.','Медленно поцелуй партнёра в шею, ключицы и губы.','Прошепчи на ухо то, что больше всего любишь в партнёре.']},hot:{t:['Опиши самую смелую фантазию со мной, которую ещё не озвучивал(а).','Какое место вне спальни ты бы хотел(а) попробовать для близости?','Что из нашего интимного опыта запомнилось тебе ярче всего?'],d:['Сними с партнёра одну вещь без помощи рук.','Завяжи партнёру глаза и целуй разные точки тела 2 минуты.','Покажи на мне то, что хочешь получить прямо сейчас.']}};
-  let mode='soft',curCard='',cur='';
-  window.setM=m=>{mode=m;$('m-soft').classList.toggle('act',m==='soft');$('m-hot').classList.toggle('act',m==='hot')};
-  window.pick=k=>{const arr=CARDS[mode][k];curCard=(k==='t'?'💬 Правда: ':'🔥 Действие: ')+arr[Math.floor(Math.random()*arr.length)];$('tod-txt').innerText=curCard;$('tod-send').style.display='block'};
-  window.sendTod=()=>{if(!curCard)return;$('tin').value=curCard;save();$('tod-send').style.display='none'};
-  window.go=(s,t)=>{cur=s;$('stitle').innerText=t;$('home').style.display='none';$('view').classList.add('active');$('tin').value='';$('fin').value='';$('fn').innerText='';$('fw').style.display=s==='album'?'block':'none';$('tod-btn').style.display=s==='messages'?'block':'none';$('tod-box').classList.remove('open');load()};
-  window.back=()=>{$('view').classList.remove('active');$('home').style.display='block'};
-  window.fname=()=>{const f=$('fin').files[0];$('fn').innerText=f?f.name:''};
-  const isVid=u=>/\.(mp4|mov|webm|m4v|3gp|avi)(\?|$)/i.test(u);
-  async function load(){$('feed').innerHTML='Загрузка...';const{data}=await db.from('items').select('*').eq('section',cur).order('created_at',{ascending:false});const cnt={},coms={};if(cur==='messages'){const{data:rx}=await db.from('items').select('content').eq('section','react');(rx||[]).forEach(r=>{cnt[r.content]=(cnt[r.content]||0)+1});const{data:cm}=await db.from('items').select('*').eq('section','comment').order('created_at',{ascending:true});(cm||[]).forEach(c=>{const p=c.content.indexOf(':');if(p>0){const pid=c.content.slice(0,p),txt=c.content.slice(p+1);(coms[pid]=coms[pid]||[]).push({a:c.author,t:txt})}})}$('feed').innerHTML=data?.length?data.map(i=>{const rxHtml=cur==='messages'?`<div class="reacts"><button class="rbtn" onclick="react(${i.id},'👍')">👍 ${cnt[`${i.id}:👍`]||''}</button><button class="rbtn" onclick="react(${i.id},'👎')">👎 ${cnt[`${i.id}:👎`]||''}</button></div>`:'<div></div>';const cmHtml=cur==='messages'?`<div class="cbox"><div class="clist">${(coms[i.id]||[]).map(c=>`<div class="citem"><span class="cauth">${c.a}:</span>${c.t}</div>`).join('')}</div><div class="crow"><input class="cinp" id="ci-${i.id}" placeholder="Написать комментарий..."><button class="csend" onclick="addC(${i.id})">➤</button></div></div>`:'';return `<div class="item"><div class="meta"><span>${i.author||''}</span><span>${new Date(i.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>${i.content?`<div>${i.content}</div>`:''}${i.image_url?(isVid(i.image_url)?`<video src="${i.image_url}" class="img" controls playsinline></video>`:`<img src="${i.image_url}" class="img">`):''}<div class="foot">${rxHtml}<button class="del" onclick="del(${i.id})">Удалить</button></div>${cmHtml}</div>`}).join(''):'Пока пусто'}
-  window.react=async(id,e)=>{await db.from('items').insert([{section:'react',author:me,content:`${id}:${e}`}]);notify(`${me} поставил(а) реакцию ${e} на твоё послание 💌`);load()};
-  window.addC=async id=>{const inp=$(`ci-${id}`),v=inp.value.trim();if(!v)return;inp.value='';await db.from('items').insert([{section:'comment',author:me,content:`${id}:${v}`}]);notify(`${me} прокомментировал(а) твоё послание 💬`);load()};
-  window.save=async()=>{const t=$('tin').value.trim(),f=$('fin').files[0];if(!t&&!f)return;$('sbtn').disabled=true;$('sbtn').innerText='Загрузка...';let url=null;if(f&&cur==='album'){const ext=(f.name.split('.').pop()||'').toLowerCase();if(f.type.startsWith('video/')||['mp4','mov','webm','m4v','3gp','avi'].includes(ext)){const fn=`vid_${Date.now()}.${ext||'mp4'}`;const{error}=await db.storage.from('album').upload(fn,f,{contentType:f.type||'video/mp4'});if(error){alert(error.message);$('sbtn').disabled=false;$('sbtn').innerText='Добавить';return}url=db.storage.from('album').getPublicUrl(fn).data.publicUrl}else url=await toData(f)}if(!(await db.from('items').insert([{section:cur,author:me,content:t,image_url:url}])).error)notify(`${me} добавил(а) запись в «${N[cur]}» 🔥`);$('tin').value='';$('fin').value='';$('fn').innerText='';$('sbtn').disabled=false;$('sbtn').innerText='Добавить';load()};
+  async function load(){
+    $('feed').innerHTML='Загрузка...';
+    let{data}=await db.from('items').select('*').eq('section',cur).order('created_at',{ascending:false});
+    if(cur==='album'&&data){
+      const vc=data.filter(i=>isVid(i.image_url||'')).length,pc=data.length-vc;
+      $('tab-p').innerText=`Фото 📸 (${pc})`;$('tab-v').innerText=`Видео 🎬 (${vc})`;
+      data=data.filter(i=>albTab==='video'?isVid(i.image_url||''):!isVid(i.image_url||''));
+    }
+    const cnt={},coms={};
+    if(cur==='messages'){const{data:rx}=await db.from('items').select('content').eq('section','react');(rx||[]).forEach(r=>{cnt[r.content]=(cnt[r.content]||0)+1});const{data:cm}=await db.from('items').select('*').eq('section','comment').order('created_at',{ascending:true});(cm||[]).forEach(c=>{const p=c.content.indexOf(':');if(p>0){const pid=c.content.slice(0,p),txt=c.content.slice(p+1);(coms[pid]=coms[pid]||[]).push({a:c.author,t:txt})}})}
+    $('feed').innerHTML=data?.length?data.map(i=>{const rxHtml=cur==='messages'?`<div class="reacts"><button class="rbtn" onclick="react(${i.id},'👍')">👍 ${cnt[`${i.id}:👍`]||''}</button><button class="rbtn" onclick="react(${i.id},'👎')">👎 ${cnt[`${i.id}:👎`]||''}</button></div>`:'<div></div>';const cmHtml=cur==='messages'?`<div class="cbox"><div class="clist">${(coms[i.id]||[]).map(c=>`<div class="citem"><span class="cauth">${c.a}:</span>${c.t}</div>`).join('')}</div><div class="crow"><input class="cinp" id="ci-${i.id}" placeholder="Написать комментарий..."><button class="csend" onclick="addC(${i.id})">➤</button></div></div>`:'';return `<div class="item"><div class="meta"><span>${i.author||''}</span><span>${new Date(i.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>${i.content?`<div>${i.content}</div>`:''}${i.image_url?(isVid(i.image_url)?`<video src="${i.image_url}" class="img" controls playsinline></video>`:`<img src="${i.image_url}" class="img">`):''}<div class="foot">${rxHtml}<button class="del" onclick="del(${i.id})">Удалить</button></div>${cmHtml}</div>`}).join(''):'Пока пусто';
+  }
+  window.react=async(id,e)=>{await db.from('items').insert([{section:'react',author:me,content:`${id}:${e}`}]);notify(`${me} поставил(а) реакцию ${e} на твоё послание 💌`,'messages');load()};
+  window.addC=async id=>{const inp=$(`ci-${id}`),v=inp.value.trim();if(!v)return;inp.value='';await db.from('items').insert([{section:'comment',author:me,content:`${id}:${v}`}]);notify(`${me} прокомментировал(а) твоё послание 💬`,'messages');load()};
+  window.save=async()=>{const t=$('tin').value.trim(),f=$('fin').files[0];if(!t&&!f)return;$('sbtn').disabled=true;$('sbtn').innerText='Загрузка...';let url=null,vid=false;if(f&&cur==='album'){const ext=(f.name.split('.').pop()||'').toLowerCase();if(f.type.startsWith('video/')||['mp4','mov','webm','m4v','3gp','avi'].includes(ext)){vid=true;const fn=`vid_${Date.now()}.${ext||'mp4'}`;const{error}=await db.storage.from('album').upload(fn,f,{contentType:f.type||'video/mp4'});if(error){alert(error.message);$('sbtn').disabled=false;$('sbtn').innerText='Добавить';return}url=db.storage.from('album').getPublicUrl(fn).data.publicUrl}else url=await toData(f)}if(!(await db.from('items').insert([{section:cur,author:me,content:t,image_url:url}])).error){const tb=(cur==='album'&&url)?(vid?'video':'photo'):'';notify(`${me} добавил(а) запись в «${N[cur]}» 🔥`,cur,tb)}$('tin').value='';$('fin').value='';$('fn').innerText='';$('sbtn').disabled=false;$('sbtn').innerText='Добавить';if(cur==='album'&&url)setTab(vid?'video':'photo');else load()};
   window.del=async id=>{await db.from('items').delete().eq('id',id);load()};
 };
 </script>
